@@ -117,6 +117,123 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 }
 #tab-diagnostico textarea.field{height:auto!important;min-height:50px!important;padding:8px 10px!important}
 </style>
+
+<style>
+/* V110 - ECONOMIAS RESTRITAS AO CONSULTOR + SENHA 8966 OCULTA */
+.restricted-economia{
+  position:relative;
+}
+.restricted-economia .field-economia{
+  filter: blur(6px);
+  pointer-events:none;
+  user-select:none;
+  background:#f3f4f6!important;
+  color:transparent!important;
+}
+.restricted-economia::after{
+  content:'🔒 Valor de economia restrito ao consultor (senha confidencial)';
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(10,25,49,0.92);
+  color:#d4af37;
+  font-size:9px;
+  font-weight:800;
+  border-radius:8px;
+  text-align:center;
+  padding:4px;
+  z-index:5;
+}
+body.is-consultor .restricted-economia .field-economia{
+  filter:none!important;
+  color:#1e3a8a!important;
+  pointer-events:auto;
+}
+body.is-consultor .restricted-economia::after{
+  display:none!important;
+}
+#loginModal .senha-hint{display:none!important}
+</style>
+
+<style>.field.error{border:2px solid #dc2626 !important;background:#fef2f2 !important} .info-icon:hover{transform:scale(1.2)}</style>
+
+<style>
+/* V112 - CAMPOS AUTO COM COR DIFERENCIADA + (auto) */
+#tab-diagnostico .field-auto{
+  background:#dbeafe !important;
+  color:#1e3a8a !important;
+  font-weight:800 !important;
+  border:2px solid #3b82f6 !important;
+}
+#tab-diagnostico .field-auto[readonly]{
+  background:#dbeafe !important;
+  border-style:solid !important;
+}
+#tab-diagnostico .field-economia{
+  background:#bfdbfe !important;
+  color:#1e40af !important;
+  font-weight:900 !important;
+  border:2px dashed #1d4ed8 !important;
+}
+/* Badge auto */
+.label-auto::after{
+  content:' (auto)';
+  font-size:9px;
+  color:#2563eb;
+  font-weight:900;
+}
+</style>
+
+
+<style>
+/* V117 - DESTAQUE AUTO */
+.field-auto{
+  background:#e0f2fe !important;
+  color:#0c4a6e !important;
+  font-weight:700 !important;
+  border:1.5px solid #0284c7 !important;
+}
+.field-economia{
+  background:#dbeafe !important;
+  color:#1e3a8a !important;
+  font-weight:900 !important;
+  border:1.5px solid #1e40af !important;
+}
+.field-auto[readonly], .field-economia[readonly]{
+  cursor:not-allowed;
+}
+/* Destaque específico Litros economia */
+#diag_litrosEconomiaCalc, #diag_litrosEconomia, [id*="litrosEconomia"]{
+  background:#dbeafe !important;
+  border:1.5px solid #1e40af !important;
+  font-weight:900 !important;
+}
+</style>
+
+
+<style>
+/* V118.3 - Destaque somente (auto) - override */
+#tab-diagnostico .field-auto-only{
+  background:#e0f2fe !important;
+  color:#0c4a6e !important;
+  font-weight:700 !important;
+  border:1.5px solid #0284c7 !important;
+}
+#tab-diagnostico .field-normal{
+  background:white !important;
+  color:#0a1931 !important;
+  border:1.5px solid #d1d5db !important;
+}
+#tab-diagnostico .field-economia-only{
+  background:#dbeafe !important;
+  color:#1e3a8a !important;
+  font-weight:900 !important;
+  border:1.5px solid #1e40af !important;
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -191,6 +308,17 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <b>Correções:</b> Campos reagrupados por natureza nos blocos originais, custos sem cor diferenciada (branco), campos auto com cores padronizadas diferenciadas, economia potencial formatação estável ###.### apenas R$.</p>
 </div>
 
+
+<div class="card" style="border-left:6px solid #0284c7;background:#e0f2fe;margin-bottom:12px">
+<h4 style="color:#0a1931">ℹ️ Instrução importante para preenchimento</h4>
+<p style="font-size:11px;margin-top:6px;color:#0a1931;line-height:1.5">
+<b>• Exemplos:</b> Todos os campos que possuem exemplo vêm com texto <b>"Ex: valor"</b> como sugestão no placeholder. Esses exemplos <b>NÃO são considerados preenchidos</b> e <b>NÃO entram nos cálculos</b>. Você deve apagar o exemplo e digitar seu dado real.<br>
+<b>• Campos obrigatórios (*):</b> Se deixar vazio ou apenas com exemplo, o campo será destacado em <b style="color:#dc2626">vermelho</b> no momento do envio e o envio será impedido até preencher.<br>
+<b>• Valor zero:</b> <b>Para campos referentes a valores que o responsável não tiver informação por falta de controle, deverá ser informado o valor <span style="background:yellow;padding:0 4px">zero (0)</span></b>. Informe 0 para indicar que não tem controle/métrica daquele item.<br>
+<b>• Destaque de cores:</b> Somente campos com <b>(auto)</b> na descrição têm destaque de cor (azul claro), pois são calculados automaticamente. Os demais ficam com fundo branco.
+</p>
+</div>
+
 <div class="card" style="border-left:6px solid #0284c7">
 <h3>🔍 Buscar CNPJ para diagnóstico</h3>
 <div style="background:#fffbeb;border:2px dashed #d4af37;padding:10px;border-radius:10px;margin-bottom:12px">
@@ -208,45 +336,59 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="card" style="border:2px solid #0a1931">
 <div class="section-title" style="background:#0a1931">📋 BLOCO 1 - CADASTRO INICIAL <span class="badge" style="background:white;color:#0a1931">Natureza: Cadastro</span></div>
 <div style="font-size:10px;opacity:.7;margin-bottom:8px">Resgatado do cadastro público - somente conferência</div>
-<div class="grid-simetrico">
-<div><label>Nome Empresa (resgatado)</label><input id="diag_nomeEmpresa" class="field" readonly style="background:#e0f2fe;font-weight:700;max-width:280px"></div>
-<div><label>Responsável (resgatado)</label><input id="diag_responsavel" class="field" readonly style="background:#e0f2fe;max-width:200px"></div>
-<div><label>Celular (resgatado)</label><input id="diag_telefone" class="field" readonly style="background:#e0f2fe;max-width:160px"></div>
-<div><label>E-mail (resgatado)</label><input id="diag_email" class="field" readonly style="background:#e0f2fe;max-width:220px"></div>
-<div><label>CNPJ Base</label><input id="diag_cnpjBase" class="field" readonly style="background:#e0f2fe;max-width:200px;font-size:11px"></div>
-<div><label>Segmento predominante *</label><select id="diag_segmento" class="field" style="max-width:160px"><option value="">Selecione</option><option>Transporte carga geral</option><option>Agro</option><option>Construção</option><option>Químico</option><option>Refrigerado</option></select></div>
-<div><label>Região predominante *</label><select id="diag_regiao" class="field field-input" style="max-width:140px"><option value="">Selecione</option><option>Sudeste</option><option>Sul</option><option>Centro-Oeste</option><option>Nordeste</option><option>Norte</option><option>Nacional</option><option>Sudeste/Sul</option><option>Sudeste/Centro-Oeste</option></select></div>
-<div><label>Tipo operação predominante *</label><select id="diag_tipoOperacao" class="field" style="max-width:140px"><option value="">Selecione</option><option>Longa</option><option>Média</option><option>Urbana</option><option>Mista</option></select></div>
+<div class="grid-simetrico" style="grid-template-columns:repeat(4,1fr)">
+<div><label>Nome Empresa (resgatado)</label><input id="diag_nomeEmpresa" class="field" readonly style="background:#e0f2fe;font-weight:700;max-width:100%;height:44px"></div>
+<div><label>Responsável (resgatado)</label><input id="diag_responsavel" class="field" readonly style="background:#e0f2fe;max-width:100%;height:44px"></div>
+<div><label>Celular (resgatado)</label><input id="diag_telefone" class="field" readonly style="background:#e0f2fe;max-width:100%;height:44px"></div>
+<div><label>E-mail (resgatado)</label><input id="diag_email" class="field" readonly style="background:#e0f2fe;max-width:100%;height:44px"></div>
 </div>
+<div class="grid-simetrico" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+<div><label>CNPJ Base</label><input id="diag_cnpjBase" class="field" readonly style="background:#e0f2fe;max-width:100%;font-size:11px;height:44px"></div>
+<div><label>Cargo (resgatado)</label><input id="diag_cargo" class="field" readonly style="background:#e0f2fe;max-width:100%;height:44px"></div>
+<div><label>Outros Dores (resgatado)</label><input id="diag_outrosDores" class="field" readonly style="background:#e0f2fe;max-width:100%;height:44px"></div>
+</div>
+<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div><label>Dores Principais (resgatado) - ampliado</label><textarea id="diag_dores" class="field" readonly style="background:#e0f2fe;max-width:100%;height:90px;padding:10px;resize:vertical;white-space:pre-wrap;overflow:auto" rows="3" placeholder="Dores ordenadas resgatadas do cadastro público"></textarea></div>
+<div><label>Expectativa (resgatado) - ampliado</label><textarea id="diag_expectativa" class="field" readonly style="background:#e0f2fe;max-width:100%;height:90px;padding:10px;resize:vertical;white-space:pre-wrap;overflow:auto" rows="3" placeholder="Expectativa resgatada do cadastro público"></textarea></div>
+</div>
+<div style="margin-top:10px">
+<label>Descreva Expectativa (resgatado - detalhe) - tamanho suficiente</label><textarea id="diag_expectativaCustom" class="field" readonly style="background:#e0f2fe;max-width:100%;height:100px;padding:10px;resize:vertical;white-space:pre-wrap" rows="4" placeholder="Campo 'Descreva expectativa' quando selecionado Outras - resgatado do cadastro"></textarea>
+</div>
+
 </div>
 
 <!-- BLOCO 2 - OPERAÇÃO -->
 <div class="card">
 <div class="section-title">🚛 BLOCO 2 - OPERAÇÃO, FROTA E DISPONIBILIDADE <span class="badge" style="background:#0284c7;color:white">Natureza: Operação</span></div>
 <div class="grid-simetrico">
-<div><label>Qtd Veículos pesados *</label><input id="diag_qtdVeiculos" class="field field-input" type="number" style="max-width:90px" value="45"></div>
-<div><label>KM médio/mês/veículo *</label><input id="diag_kmMensal" class="field field-input" type="number" style="max-width:110px" value="8000"></div>
-<div><label>Idade média frota anos *</label><input id="diag_idadeFrota" class="field field-input" type="number" step="0.1" style="max-width:85px"></div>
-<div><label>% Frota própria *</label><input id="diag_frotaPropria" class="field field-input" type="number" style="max-width:85px"></div>
-<div><label>Maturidade gestão 1-5 *</label><input id="diag_matFrota" class="field field-input" type="number" min="1" max="5" step="0.5" style="max-width:85px"></div>
-<div><label>% frota parada quebra *</label><input id="diag_frotaParada" class="field field-input" type="number" style="max-width:85px" value="8"></div>
-<div><label>Disponibilidade atual % *</label><input id="diag_dispAtual" class="field field-input" type="number" style="max-width:85px" value="82"></div>
-<div><label>Disponibilidade meta % *</label><input id="diag_dispMeta" class="field field-input" type="number" style="max-width:85px" value="92"></div>
-<div><label>Ociosidade % *</label><input id="diag_ociosidade" class="field field-input" type="number" style="max-width:85px" value="18"></div>
-<div><label>Dias/mês disponível *</label><input id="diag_diasDisponiveis" class="field field-input" type="number" style="max-width:85px" value="26"></div>
-<div><label>Valor médio veículo R$ *</label><input id="diag_valorMedioVeiculo" class="field field-input field-monetario" type="text" style="max-width:140px" placeholder="350.000,00"></div>
-<div><label>Composição frota *</label><input id="diag_composicaoFrota" class="field field-input" style="max-width:220px" placeholder="20 truck, 15 LS"></div>
-<div><label>Qtd próprios *</label><input id="diag_qtdProprios" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Qtd agregados *</label><input id="diag_qtdAgregados" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Receita mensal R$ *</label><input id="diag_receitaMensal" class="field field-input field-monetario" type="text" style="max-width:150px" placeholder="1.200.000,00"></div>
-<div><label>Receita por km R$ *</label><input id="diag_receitaKm" class="field field-input field-monetario" type="text" style="max-width:100px"></div>
-<div><label>% km vazio *</label><input id="diag_percKmVazio" class="field field-input" type="number" style="max-width:80px" value="18"></div>
-<div><label>Viagens/mês *</label><input id="diag_viagensMes" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Carga média ton *</label><input id="diag_cargaMedia" class="field field-input" type="number" style="max-width:80px"></div>
+<div><label>Segmento predominante *</label><select id="diag_segmento" class="field" style="max-width:200px"><option value="">Selecione</option><option>Transporte carga geral</option><option>Agro</option><option>Construção</option><option>Químico</option><option>Refrigerado</option><option>Grãos / Agronegócio</option><option>Frigorífico / Carnes</option><option>Bebidas / Alimentos</option><option>Varejo / Atacado</option><option>Químico / Combustível</option><option>Outros</option></select></div>
+<div><label>Região predominante *</label><select id="diag_regiao" class="field field-input" style="max-width:200px"><option value="">Selecione</option><option>Sudeste</option><option>Sul</option><option>Centro-Oeste</option><option>Nordeste</option><option>Norte</option><option>Nacional</option><option>Sudeste/Sul</option><option>Sudeste/Centro-Oeste</option></select></div>
+<div><label>Tipo operação predominante *</label><select id="diag_tipoOperacao" class="field" style="max-width:200px"><option value="">Selecione</option><option>Longa</option><option>Média</option><option>Urbana</option><option>Mista</option><option>Rodoviário Longa</option><option>Rodoviário Regional</option><option>Urbano / Last Mile</option><option>Off-Road</option></select></div>
+
+<div><label>Qtd Veículos pesados *</label><input id="diag_qtdVeiculos" class="field field-input" type="number" style="max-width:90px" placeholder="Ex: 45"></div>
+<div><label>KM médio/mês/veículo *</label><input id="diag_kmMensal" class="field field-input" type="text" style="max-width:110px" placeholder="Ex: 8000"></div>
+<div><label>Idade média frota anos *</label><input id="diag_idadeFrota" class="field field-input" type="number" step="0.1" style="max-width:85px" placeholder="Ex: 5,5"></div>
+<div><label>% Frota própria - (auto) *</label><input id="diag_frotaPropria" class="field field-auto" readonly type="text" style="max-width:85px" value="0%" placeholder="Ex: 66,7%"></div>
+<div><label>Maturidade gestão 1-5 *</label><input id="diag_matFrota" class="field field-input" type="number" min="1" max="5" step="0.5" style="max-width:85px" placeholder="Ex: 3"></div>
+<div><label>% frota parada quebra *</label><input id="diag_frotaParada" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 8"></div>
+<div><label>Disponibilidade atual % *</label><input id="diag_dispAtual" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 82"></div>
+<div><label>Disponibilidade meta % *</label><input id="diag_dispMeta" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 92"></div>
+<div><label>Ociosidade % - (auto) *</label><input id="diag_ociosidade" class="field field-auto" readonly type="number" style="max-width:85px" placeholder="Ex: 18%" value="0%"></div>
+<div><label>Dias/mês disponível *</label><input id="diag_diasDisponiveis" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 26"></div>
+<div><label>Valor médio veículo R$ *</label><input id="diag_valorMedioVeiculo" class="field field-input field-monetario" type="text" style="max-width:140px" placeholder="Ex: 350.000,00"></div>
+<div><label>Composição frota *</label><input id="diag_composicaoFrota" class="field field-input" style="max-width:220px" placeholder="Ex: 20 trucks 6x2, 15 LS 6x4"></div>
+<div><label>Qtd próprios *</label><input id="diag_qtdProprios" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 30"></div>
+<div><label>Qtd agregados *</label><input id="diag_qtdAgregados" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 10"></div>
+<div><label>Qtd Terceiros / Locados (opcional) <span class="info-icon" title="Terceiros/locados/parceiros. Se não tiver deixe 0. Total = Próprios + Agregados + Terceiros.">ℹ️</span></label><input id="diag_qtdTerceiros" class="field field-input" type="text" placeholder="Ex: 5" style="max-width:85px"></div>
+<div><label>Receita mensal R$ *</label><input id="diag_receitaMensal" class="field field-input field-monetario" type="text" style="max-width:150px" placeholder="Ex: 1.200.000,00"></div>
+<div><label>Receita por km R$ - (auto) *</label><input id="diag_receitaKm" class="field field-auto" readonly type="text" style="max-width:100px" value="R$ 0,00" placeholder="Ex: 3,33"></div>
+<div><label>% km vazio *</label><input id="diag_percKmVazio" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 18"></div>
+<div><label>Viagens/mês *</label><input id="diag_viagensMes" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 180"></div>
+<div><label>Carga média ton *</label><input id="diag_cargaMedia" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 25"></div>
 </div>
 <div class="grid-simetrico" style="margin-top:10px">
-<div><label>🔵 Km total frota/mês (auto)</label><input id="diag_kmTotalCalc" class="field field-auto" readonly style="max-width:140px"></div>
-<div><label>🔵 Km vazio/mês (auto)</label><input id="diag_kmVazioCalc" class="field field-auto" readonly style="max-width:140px"></div>
+<div><label>🔵 Km total frota/mês (auto)</label><input id="diag_kmTotalCalc" class="field field-auto" readonly style="max-width:140px" placeholder="Ex: 360.000"></div>
+<div><label>🔵 Km vazio/mês (auto)</label><input id="diag_kmVazioCalc" class="field field-auto" readonly style="max-width:140px" placeholder="Ex: 64.800"></div>
 </div>
 </div>
 
@@ -254,23 +396,23 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="card">
 <div class="section-title">🛞 BLOCO 3 - PNEUS E GEOMETRIA <span class="badge" style="background:#16a34a;color:white">Natureza: Pneus</span></div>
 <div class="grid-simetrico">
-<div><label>Controla pressão? *</label><select id="diag_ctrlPressao" class="field field-input" style="max-width:140px" required><option value="">Selecione *</option><option>Sim diário</option><option>Sim semanal</option><option>Não controla</option></select></div>
-<div><label>Freq calibragem *</label><select id="diag_freqCalib" class="field field-input" style="max-width:130px" required><option value="">Selecione *</option><option>Diária</option><option>Semanal</option><option>Quinzenal</option><option>Não faz</option></select></div>
-<div><label>Freq alinhamento *</label><select id="diag_alinh" class="field field-input" style="max-width:130px" required><option value="">Selecione *</option><option>A cada 10k</option><option>20k</option><option>Só quando precisa</option></select></div>
-<div><label>CPK médio atual R$/km *</label><input id="diag_cpkAtual" class="field field-input" type="number" step="0.001" style="max-width:100px" value="0.085"></div>
-<div><label>CPK médio meta R$/km *</label><input id="diag_cpkMeta" class="field field-input" type="number" step="0.001" style="max-width:100px" value="0.055"></div>
-<div><label>Vida útil km *</label><input id="diag_vidaUtil" class="field field-input" type="number" style="max-width:100px" value="80000"></div>
-<div><label>% médio descarte *</label><input id="diag_descarte" class="field field-input" type="number" style="max-width:80px" value="25"></div>
-<div><label>Custo mensal pneus R$ *</label><input id="diag_custoPneus" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Marca predominante pneu *</label><select id="diag_marcaPneu" class="field field-input" style="max-width:160px"><option value="">Selecione</option><option>Michelin</option><option>Bridgestone</option><option>Goodyear</option><option>Continental</option><option>Pirelli</option><option>Dunlop</option><option>Firestone</option><option>Yokohama</option><option>Hankook</option><option>Prometeon</option><option>Importado</option><option>Outra</option></select></div>
-<div><label>Preço médio pneu novo R$ *</label><input id="diag_precoPneu" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="2.800,00"></div>
-<div><label>Custo jogo R$ *</label><input id="diag_custoJogo" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Qtd média recapagens *</label><input id="diag_qtdRecap" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Custo médio recapagem R$ *</label><input id="diag_custoRecap" class="field field-input field-monetario" type="text" style="max-width:120px"></div>
-<div><label>Km média pós recapagem *</label><input id="diag_kmPosRecap" class="field field-input" type="text" style="max-width:100px"></div>
+<div><label>Controla pressão? *</label><select id="diag_ctrlPressao" class="field field-input" style="max-width:140px" required><option value="">Selecione *</option><option>Sim diário</option><option>Sim semanal</option><option>Não controla</option><option>Outro(a) (especificar)</option></select><input id="diag_ctrlPressao_outro" class="field field-input hidden" placeholder="Especifique" style="margin-top:6px;max-width:200px;display:none"></div>
+<div><label>Freq calibragem *</label><select id="diag_freqCalib" class="field field-input" style="max-width:130px" required><option value="">Selecione *</option><option>Diária</option><option>Semanal</option><option>Quinzenal</option><option>Não faz</option><option>Outro(a) (especificar)</option></select><input id="diag_freqCalib_outro" class="field field-input hidden" placeholder="Especifique" style="margin-top:6px;max-width:200px;display:none"></div>
+<div><label>Freq alinhamento *</label><select id="diag_alinh" class="field field-input" style="max-width:130px" required><option value="">Selecione *</option><option>A cada 10k</option><option>20k</option><option>Só quando precisa</option><option>Outro(a) (especificar)</option></select><input id="diag_alinh_outro" class="field field-input hidden" placeholder="Especifique" style="margin-top:6px;max-width:200px;display:none"></div>
+<div><label>CPK médio atual R$/km *</label><input id="diag_cpkAtual" data-sem-auto="true" class="field field-input" type="number" step="0.001" style="max-width:100px" placeholder="Ex: 0,085"></div>
+<div><label>CPK médio meta R$/km *</label><input id="diag_cpkMeta" data-sem-auto="true" class="field field-input" type="number" step="0.001" style="max-width:100px" placeholder="Ex: 0,055"></div>
+<div><label>Vida útil km (média toda frota) *</label><input id="diag_vidaUtil" class="field field-input" type="text" style="max-width:100px" placeholder="Ex: 80000"></div>
+<div><label>% médio descarte *</label><input id="diag_descarte" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 25"></div>
+<div><label>Custo mensal pneus R$ *</label><input id="diag_custoPneus" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 45.000,00"></div>
+<div><label>Marca predominante pneu *</label><select id="diag_marcaPneu" class="field field-input" style="max-width:160px"><option value="">Selecione</option><option>Michelin</option><option>Bridgestone</option><option>Goodyear</option><option>Continental</option><option>Pirelli</option><option>Dunlop</option><option>Firestone</option><option>Yokohama</option><option>Hankook</option><option>Prometeon</option><option>Importado</option><option>Outra</option><option>Outro(a) (especificar)</option></select><input id="diag_marcaPneu_outro" class="field field-input hidden" placeholder="Especifique" style="margin-top:6px;max-width:200px;display:none"></div>
+<div><label>Preço médio pneu novo R$ *</label><input id="diag_precoPneu" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 2.800,00"></div>
+<div><label>Custo jogo R$ (média toda frota) *</label><input id="diag_custoJogo" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 28.000,00"></div>
+<div><label>Qtd média recapagens (média toda frota) *</label><input id="diag_qtdRecap" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 1,5"></div>
+<div><label>Custo médio recapagem R$ (média toda frota) R$ *</label><input id="diag_custoRecap" class="field field-input field-monetario" type="text" style="max-width:120px" placeholder="Ex: 650,00"></div>
+<div><label>Km média pós recapagem (média toda frota) *</label><input id="diag_kmPosRecap" class="field field-input" type="text" style="max-width:100px" placeholder="Ex: 60000"></div>
 </div>
 <div class="grid-simetrico" style="margin-top:10px">
-<div><label>💰 Economia potencial pneus/mês (auto)</label><input id="diag_economiaPneusCalc" class="field field-economia" readonly style="max-width:180px"></div>
+<div class="restricted-economia"><div class="restricted-economia"><div><label>💰 Economia potencial R$ pneus/mês (auto)</label><input id="diag_economiaPneusCalc" value="R$ 0,00" placeholder="Ex: 10.800,00"></div></div></div>
 </div>
 </div>
 
@@ -278,22 +420,22 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="card" style="border:2px solid #dc2626">
 <div class="section-title" style="background:#dc2626">⛽ BLOCO 4 - COMBUSTÍVEL E TELEMETRIA <span class="badge" style="background:white;color:#dc2626">Natureza: Combustível</span></div>
 <div class="grid-simetrico">
-<div><label>Consumo médio atual km/l *</label><input id="diag_consumoAtual" class="field field-input" type="number" step="0.01" style="max-width:90px" value="2.1"></div>
-<div><label>Consumo médio meta km/l *</label><input id="diag_consumoMeta" class="field field-input" type="number" step="0.01" style="max-width:90px" value="2.6"></div>
-<div><label>Preço diesel R$/l *</label><input id="diag_precoDiesel" class="field field-input field-monetario" type="text" style="max-width:100px" value="6,20"></div>
+<div><label>Consumo médio atual km/l *</label><input id="diag_consumoAtual" data-sem-auto="true" class="field field-input" type="number" step="0.01" style="max-width:90px" placeholder="Ex: 2,1"></div>
+<div><label>Consumo médio meta km/l *</label><input id="diag_consumoMeta" data-sem-auto="true" class="field field-input" type="number" step="0.01" style="max-width:90px" placeholder="Ex: 2,6"></div>
+<div><label>Preço diesel R$/l *</label><input id="diag_precoDiesel" data-sem-auto="true" class="field field-input field-monetario" type="text" style="max-width:100px" placeholder="Ex: 6,20"></div>
 <div><label>Controla consumo? *</label><select id="diag_ctrlComb" class="field field-input" style="max-width:140px" required><option value="">Selecione *</option><option>Sim por motorista</option><option>Sim por veículo</option><option>Não</option></select></div>
-<div><label>Variação motoristas % *</label><input id="diag_varConsumo" class="field field-input" type="number" style="max-width:80px" value="30"></div>
+<div><label>Variação motoristas % *</label><input id="diag_varConsumo" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 30"></div>
 <div><label>Tem telemetria? *</label><select id="diag_telemetria" class="field field-input" style="max-width:130px" required><option value="">Selecione *</option><option>Sim - 100%</option><option>Sim - parcial</option><option>Não</option></select></div>
-<div><label>Litros/mês (média) *</label><input id="diag_litrosMes" class="field field-input" type="text" style="max-width:110px"></div>
-<div><label>Gasto médio mensal total R$ *</label><input id="diag_gastoCombMensal" class="field field-input field-monetario" type="text" style="max-width:140px"></div>
-<div><label>Melhor consumo km/l *</label><input id="diag_melhorConsumo" class="field field-input" type="text" style="max-width:90px"></div>
-<div><label>Pior consumo km/l *</label><input id="diag_piorConsumo" class="field field-input" type="text" style="max-width:90px"></div>
+<div><label>Litros/mês (média) *</label><input id="diag_litrosMes" class="field field-input" type="text" style="max-width:110px" placeholder="Ex: 150.000"></div>
+<div><label>Gasto médio mensal total R$ *</label><input id="diag_gastoCombMensal" class="field field-input field-monetario" type="text" style="max-width:140px" placeholder="Ex: 930.000,00"></div>
+<div><label>Melhor consumo km/l *</label><input id="diag_melhorConsumo" class="field field-input" type="text" style="max-width:90px" placeholder="Ex: 2,8"></div>
+<div><label>Pior consumo km/l *</label><input id="diag_piorConsumo" class="field field-input" type="text" style="max-width:90px" placeholder="Ex: 1,9"></div>
 <div><label>Controle odômetro? *</label><select id="diag_ctrlOdometro" class="field field-input" style="max-width:120px"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
 <div><label>Postos homologados? *</label><select id="diag_politicaPostos" class="field field-input" style="max-width:130px"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
 </div>
 <div class="grid-simetrico" style="margin-top:10px">
-<div><label>💰 Economia potencial combustível/mês (auto)</label><input id="diag_economiaCombCalc" class="field field-economia" readonly style="max-width:180px"></div>
-<div><label>🔵 Litros economia/mês (auto)</label><input id="diag_litrosEconomiaCalc" class="field field-auto" readonly style="max-width:140px"></div>
+<div class="restricted-economia"><div class="restricted-economia"><div><label>💰 Economia potencial R$ combustível/mês (auto)</label><input id="diag_economiaCombCalc" value="R$ 0,00" placeholder="Ex: 204.395,00"></div></div></div>
+<div class="restricted-economia"><div><label>🔵 Litros economia/mês (auto)</label><input id="diag_litrosEconomiaCalc" value="R$ 0,00" placeholder="Ex: 32.967"></div></div>
 </div>
 </div>
 
@@ -302,23 +444,23 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="section-title">🔧 BLOCO 5 - MANUTENÇÃO E GESTÃO <span class="badge" style="background:#0a1931;color:#d4af37">Natureza: Manutenção</span></div>
 <div class="grid-simetrico">
 <div><label>Tem sistema gestão? *</label><select id="diag_sistema" class="field field-input" style="max-width:140px" required><option value="">Selecione *</option><option>Sim</option><option>Não - planilhas</option><option>Não possuo</option></select></div>
-<div><label>% corretiva (média) *</label><input id="diag_percCorretiva" class="field field-input" type="number" style="max-width:80px" value="65"></div>
-<div><label>Custo médio manut R$/km atual *</label><input id="diag_custoManut" class="field field-input" type="number" step="0.01" style="max-width:100px" value="0.35"></div>
-<div><label>Custo médio manut meta R$/km *</label><input id="diag_custoManutMeta" class="field field-input" type="number" step="0.01" style="max-width:100px" value="0.22"></div>
-<div><label>Gasto mensal médio total R$ *</label><input id="diag_gastoTotalManut" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Preventiva R$ *</label><input id="diag_gastoPrev" class="field field-input field-monetario" type="text" style="max-width:120px"></div>
-<div><label>Corretiva R$ *</label><input id="diag_gastoCorr" class="field field-input field-monetario" type="text" style="max-width:120px"></div>
-<div><label>Peças ano R$ *</label><input id="diag_gastoPecasAno" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Mão obra ano R$ *</label><input id="diag_gastoMaoObraAno" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Custo médio veículo/ano R$ *</label><input id="diag_custoManutVeiculoAno" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Quebras 12m *</label><input id="diag_quebras12m" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Custo médio quebras R$ *</label><input id="diag_custoMedioQuebras" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>% preventivas prazo *</label><input id="diag_percPrevPrazo" class="field field-input" type="number" style="max-width:80px"></div>
+<div><label>% corretiva (média) *</label><input id="diag_percCorretiva" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 65"></div>
+<div><label>Custo médio manut R$/km atual *</label><input id="diag_custoManut" data-sem-auto="true" class="field field-input" type="number" step="0.01" style="max-width:100px" placeholder="Ex: 0,35"></div>
+<div><label>Custo médio manut meta R$/km *</label><input id="diag_custoManutMeta" data-sem-auto="true" class="field field-input" type="number" step="0.01" style="max-width:100px" placeholder="Ex: 0,22"></div>
+<div><label>Gasto mensal médio total R$ *</label><input id="diag_gastoTotalManut" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 126.000,00"></div>
+<div><label>Preventiva R$ *</label><input id="diag_gastoPrev" class="field field-input field-monetario" type="text" style="max-width:120px" placeholder="Ex: 44.100,00"></div>
+<div><label>Corretiva R$ *</label><input id="diag_gastoCorr" class="field field-input field-monetario" type="text" style="max-width:120px" placeholder="Ex: 81.900,00"></div>
+<div><label>Peças ano R$ *</label><input id="diag_gastoPecasAno" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 800.000,00"></div>
+<div><label>Mão obra ano R$ *</label><input id="diag_gastoMaoObraAno" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 500.000,00"></div>
+<div><label>Custo médio veículo/ano R$ *</label><input id="diag_custoManutVeiculoAno" data-sem-auto="true" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 28.888,00"></div>
+<div><label>Quebras 12m *</label><input id="diag_quebras12m" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 120"></div>
+<div><label>Custo médio quebras R$ *</label><input id="diag_custoMedioQuebras" data-sem-auto="true" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 3.500,00"></div>
+<div><label>% preventivas prazo *</label><input id="diag_percPrevPrazo" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 70"></div>
 <div><label>Histórico individual? *</label><select id="diag_histIndividual" class="field field-input" style="max-width:120px"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
 </div>
 <div class="grid-simetrico" style="margin-top:10px">
-<div><label>💰 Economia potencial manutenção/mês (auto)</label><input id="diag_economiaManutCalc" class="field field-economia" readonly style="max-width:180px"></div>
-<div><label>🔵 % frota parada espelho (auto)</label><input id="diag_frotaParadaMirror" class="field field-auto" readonly style="max-width:140px"></div>
+<div class="restricted-economia"><div class="restricted-economia"><div><label>💰 Economia potencial R$ manutenção/mês (auto)</label><input id="diag_economiaManutCalc" value="R$ 0,00" placeholder="Ex: 46.800,00"></div></div></div>
+<div><label>🔵 % frota parada espelho (auto)</label><input id="diag_frotaParadaMirror" class="field field-auto" readonly style="max-width:140px" value="0%" placeholder="Ex: 8%"></div>
 </div>
 </div>
 
@@ -326,30 +468,30 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="card">
 <div class="section-title">👨‍✈️ BLOCO 6 - MOTORISTAS, MULTAS E INDICADORES <span class="badge" style="background:#92400e;color:white">Natureza: Pessoas/Segurança</span></div>
 <div class="grid-simetrico">
-<div><label>Qtd motoristas *</label><input id="diag_qtdMotoristas" class="field field-input" type="number" style="max-width:85px"></div>
-<div><label>Turnover % ano *</label><input id="diag_turnover" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Multas/motorista/mês *</label><input id="diag_multasMes" class="field field-input" type="number" step="0.1" style="max-width:90px" value="0.8"></div>
-<div><label>Custo médio multa R$ *</label><input id="diag_custoMulta" class="field field-input field-monetario" type="text" style="max-width:110px" value="195,00"></div>
+<div><label>Qtd motoristas *</label><input id="diag_qtdMotoristas" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 50"></div>
+<div><label>Turnover % ano *</label><input id="diag_turnover" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 25"></div>
+<div><label>Multas/motorista/mês *</label><input id="diag_multasMes" data-sem-auto="true" class="field field-input" type="number" step="0.1" style="max-width:90px" placeholder="Ex: 0,8"></div>
+<div><label>Custo médio multa R$ *</label><input id="diag_custoMulta" data-sem-auto="true" class="field field-input field-monetario" type="text" style="max-width:110px" placeholder="Ex: 195,00"></div>
 <div><label>Tem indicadores? *</label><select id="diag_indicadores" class="field field-input" style="max-width:100px" required><option value="">Selecione *</option><option>Não</option><option>Parcial</option><option>Sim</option></select></div>
-<div><label>Custo total motorista R$ *</label><input id="diag_custoTotalMotorista" class="field field-input field-monetario" type="text" style="max-width:130px"></div>
-<div><label>Horas extras/mês *</label><input id="diag_horasExtrasQtd" class="field field-input" type="number" style="max-width:85px"></div>
-<div><label>Valor horas extras R$ *</label><input id="diag_valorHorasExtras" class="field field-input field-monetario" type="text" style="max-width:120px"></div>
-<div><label>Absenteísmo % *</label><input id="diag_absenteismo" class="field field-input" type="number" style="max-width:80px"></div>
-<div><label>Veículos sem motorista *</label><input id="diag_veicSemMotorista" class="field field-input" type="number" style="max-width:85px"></div>
+<div><label>Custo total motorista R$ *</label><input id="diag_custoTotalMotorista" class="field field-input field-monetario" type="text" style="max-width:130px" placeholder="Ex: 6.500,00"></div>
+<div><label>Horas extras/mês *</label><input id="diag_horasExtrasQtd" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 400"></div>
+<div><label>Valor médio horas extras R$ *</label><input id="diag_valorHorasExtras" class="field field-input field-monetario" type="text" style="max-width:120px" placeholder="Ex: 15.000,00"></div>
+<div><label>Absenteísmo % *</label><input id="diag_absenteismo" class="field field-input" type="number" style="max-width:80px" placeholder="Ex: 3"></div>
+<div><label>Veículos sem motorista *</label><input id="diag_veicSemMotorista" class="field field-input" type="number" style="max-width:85px" placeholder="Ex: 3"></div>
 <div><label>Avaliação desempenho? *</label><select id="diag_avaliacaoDesemp" class="field field-input" style="max-width:120px"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
-<div><label>Treinamento eco? *</label><select id="diag_treinEco" class="field field-input" style="max-width:120px"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Treinamento eco? *</label><select id="diag_treinEco" class="field field-input" style="max-width:120px"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Outro(a) (especificar)</option></select><input id="diag_treinEco_outro" class="field field-input hidden" placeholder="Especifique" style="margin-top:6px;max-width:200px;display:none"></div>
 </div>
 <div class="grid-simetrico" style="margin-top:10px">
-<div><label>💰 Economia potencial multas/mês (auto)</label><input id="diag_economiaMultasCalc" class="field field-economia" readonly style="max-width:180px"></div>
+<div class="restricted-economia"><div class="restricted-economia"><div><label>💰 Economia potencial R$ multas/mês (auto)</label><input id="diag_economiaMultasCalc" value="R$ 0,00" placeholder="Ex: 4.680,00"></div></div></div>
 </div>
 <div style="margin-top:12px;border-top:2px solid #dc2626;padding-top:10px">
 <div class="section-title" style="background:#dc2626">🔴 5 PERGUNTAS FINAIS OBRIGATÓRIAS - PARA PARECER COM AÇÕES CONDIZENTES</div>
 <div style="display:grid;grid-template-columns:1fr;gap:8px">
-<div><label>1. Principal preocupação diretoria? *</label><textarea id="diag_final1" class="field field-input" style="min-height:50px;max-width:100%"></textarea></div>
-<div><label>2. Resultado financeiro esperado 12m? *</label><textarea id="diag_final2" class="field field-input" style="min-height:50px"></textarea></div>
-<div><label>3. Problemas recorrentes não quantificados? *</label><textarea id="diag_final3" class="field field-input" style="min-height:50px"></textarea></div>
-<div><label>4. Ações tentadas 24m e resultados? *</label><textarea id="diag_final4" class="field field-input" style="min-height:50px"></textarea></div>
-<div><label>5. Restrições implantação? *</label><textarea id="diag_final5" class="field field-input" style="min-height:50px"></textarea></div>
+<div><label>1. Principal preocupação diretoria? *</label><textarea id="diag_final1" class="field field-input" style="min-height:50px;max-width:100%" placeholder="Ex: descreva aqui - se não tiver controle, informe 0"></textarea></div>
+<div><label>2. Resultado financeiro esperado 12m? *</label><textarea id="diag_final2" class="field field-input" style="min-height:50px" placeholder="Ex: descreva aqui - se não tiver controle, informe 0"></textarea></div>
+<div><label>3. Problemas recorrentes não quantificados? *</label><textarea id="diag_final3" class="field field-input" style="min-height:50px" placeholder="Ex: descreva aqui - se não tiver controle, informe 0"></textarea></div>
+<div><label>4. Ações tentadas 24m e resultados? *</label><textarea id="diag_final4" class="field field-input" style="min-height:50px" placeholder="Ex: descreva aqui - se não tiver controle, informe 0"></textarea></div>
+<div><label>5. Restrições implantação? *</label><textarea id="diag_final5" class="field field-input" style="min-height:50px" placeholder="Ex: descreva aqui - se não tiver controle, informe 0"></textarea></div>
 </div>
 </div>
 </div>
@@ -425,7 +567,7 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 <div class="card"><h3>💬 Follow-up por Lead (Restrito)</h3>
 <div class="grid2" style="margin-top:10px">
 <div><label>Selecione Empresa (por CNPJ)</label><select id="selectEmpresaFollow" class="field"></select></div>
-<div><label>Economia Total Mês (puxa da Matriz)</label><input id="inputEconomia" class="field" type="number" placeholder="Será preenchido auto"></div>
+<div><label>Economia Total Mês (puxa da Matriz)</label><input id="inputEconomia" value="R$ 0,00"></div>
 </div>
 </div>
 <div class="card"><h4>Templates WhatsApp</h4><div id="whatsTemplates"></div></div>
@@ -433,11 +575,30 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{background:#0a1931;
 </div>
 
 <!-- ABA CONFIG -->
+
 <div id="tab-config" class="tab hidden">
-<div class="card"><h3>⚙️ Configuração Planilha</h3>
-<label>URL WebApp Google Sheets (com CNPJ)</label><input id="inputWebAppUrl" class="field"><button class="btn btn-navy" style="margin-top:8px" onclick="salvarUrl()">Salvar URL</button><div id="msgConfig" class="hidden" style="margin-top:8px"></div>
-<div style="font-size:10px;margin-top:10px">Planilha deve ter colunas: CNPJ, Email, Empresa, Responsável, Cargo, Telefone, Dores, Expectativa, Origem, + colunas diagnóstico (qtdVeiculos, kmMensal, etc) + TotalMes, TotalAno, Status. O Apps Script deve gravar/atualizar por CNPJ (upsert).</div>
+<div class="card" style="border:2px solid #0a1931;background:white">
+<h3>⚙️ Configuração Planilha - V118.3 FIX integrado</h3>
+<p style="font-size:11px;margin-top:6px;opacity:.8">Funcionalidade que estava no quadro fixo inferior direito agora integrada aqui. Cole a URL completa do WebApp Google Sheets (Apps Script) com permissão para gravação/leitura por CNPJ.</p>
+<div style="background:#fffbeb;border:2px dashed #d4af37;padding:12px;border-radius:10px;margin-top:10px">
+<div style="font-weight:900;color:#d4af37;margin-bottom:8px">V118.3 FIX - Cole URL completa (movido para cá)</div>
+<div id="urlStatus" style="background:#1e293b;color:#e5e7eb;padding:8px;border-radius:6px;margin-bottom:8px;word-break:break-all;font-size:10px">NENHUMA - cole abaixo</div>
+<label>URL WebApp Google Sheets (com CNPJ) - Cole completa https://.../exec *</label>
+<textarea id="inputUrlV3" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;height:80px;padding:10px;border-radius:8px;border:2px solid #d4af37;color:#0a1931;font-size:11px"></textarea>
+<input id="inputWebAppUrl" class="field hidden" style="display:none">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+<button id="btnSalvar" class="btn btn-navy" style="background:#d4af37;color:#0a1931;font-weight:800">💾 Salvar URL</button>
+<button id="btnCarregar" class="btn btn-navy" style="background:#0284c7;color:white">📥 Carregar do Sheets</button>
 </div>
+<button id="btnEnviar" class="btn btn-navy" style="width:100%;margin-top:8px;background:#16a34a;color:white">📤 Enviar para Sheets</button>
+<div id="msgConfig" style="font-size:11px;margin-top:8px;font-weight:700"></div>
+</div>
+<div style="font-size:10px;margin-top:12px;background:#f9fafb;padding:10px;border-radius:8px;border:1px solid #ddd">
+<b>📋 Instruções técnicas:</b> Planilha deve ter colunas CNPJ, Email, Empresa, Responsável, Cargo, Telefone, Dores, Expectativa, Origem + colunas diagnóstico + TotalMes, TotalAno, Status. Apps Script com ?action=read e action=write (upsert por CNPJ). URL /exec permissão Qualquer pessoa.
+</div>
+</div>
+</div>
+
 </div>
 
 </div>
@@ -2749,7 +2910,7 @@ setTimeout(function(){
     };
     window.verificarSenha = function(){
       var senha=document.getElementById('senhaConsultor')?.value || '';
-      if(senha.length>=3){
+      if(senha==="8966"){
         window.isConsultor=true;
         localStorage.setItem('isConsultor_v7','true');
         window.fecharLogin();
@@ -2907,12 +3068,11 @@ setTimeout(function(){
 
 
 <script>
-// ===== V99 FIX - BASE V98 - DIAGNÓSTICO RESGATA DADOS CNPJ CADASTRADO =====
+
+// ===== V108 FIX - BLOCO 1 RESGATA TODOS CAMPOS CADASTRO (público) + 3 CAMPOS MOVIDOS PARA BLOCO 2 =====
 (function(){
-  console.log('V99 FIX: diagnóstico resgata dados CNPJ cadastrado');
-
+  console.log('V108: busca CNPJ resgata todos campos CADASTRO público + 3 campos movidos para Bloco 2');
   function cleanDigits(s){ return String(s||'').replace(/\D/g,''); }
-
   function maskCNPJ(v){
     v=String(v||'').replace(/\D/g,'').slice(0,14);
     v=v.replace(/^(\d{2})(\d)/,'$1.$2');
@@ -2930,155 +3090,158 @@ setTimeout(function(){
     var respEl=document.getElementById('diag_responsavel');
     var telEl=document.getElementById('diag_telefone');
     var emailEl=document.getElementById('diag_email');
+    var cnpjBaseEl=document.getElementById('diag_cnpjBase');
+    var cargoEl=document.getElementById('diag_cargo');
+    var expectativaEl=document.getElementById('diag_expectativa');
+    var doresEl=document.getElementById('diag_dores');
 
     if(!input){ console.error('diag_cnpj não encontrado'); return; }
 
     var cnpjDigits=cleanDigits(input.value);
+    // mascara visual
+    input.value = maskCNPJ(cnpjDigits);
+
     if(cnpjDigits.length!==14){
       if(msg){ msg.textContent='⚠️ Digite CNPJ com 14 dígitos para buscar'; msg.style.color='#dc2626'; }
       return;
     }
 
-    // Busca no localStorage
     var cadastros=[];
     try{ cadastros=JSON.parse(localStorage.getItem('cadastros_v7')||'[]'); }catch(e){ cadastros=[]; }
+    try{
+      var cadAlt=JSON.parse(localStorage.getItem('cadastros')||'[]');
+      if(cadAlt.length>cadastros.length) cadastros=cadAlt;
+    }catch(e){}
 
     var encontrado=cadastros.find(function(c){
-      var exist=cleanDigits(c.cnpj||c.cnpjMask||'');
+      var exist=cleanDigits(c.cnpj||c.cnpjMask||c.cnpj_base||'');
       return exist===cnpjDigits;
     });
+    // fallback limpa zeros
+    if(!encontrado){
+      encontrado=cadastros.find(function(c){
+        var exist=cleanDigits(c.cnpj||c.cnpjMask||'');
+        return exist.replace(/^0+/, '')===cnpjDigits.replace(/^0+/, '');
+      });
+    }
 
     if(!encontrado){
-      if(msg){ msg.textContent='❌ CNPJ não encontrado na base de cadastro. Cadastre primeiro na aba Cadastro.'; msg.style.color='#dc2626'; msg.style.fontWeight='700'; }
+      if(msg){ msg.textContent='❌ CNPJ '+maskCNPJ(cnpjDigits)+' NÃO encontrado na aba CADASTRO (público). Cadastre primeiro.'; msg.style.color='#dc2626'; msg.style.fontWeight='700'; }
       if(leadInfo){ leadInfo.classList.add('hidden'); leadInfo.innerHTML=''; }
-      // Limpa campos
+      // limpa
       if(nomeEl) nomeEl.value='';
       if(respEl) respEl.value='';
       if(telEl) telEl.value='';
       if(emailEl) emailEl.value='';
+      if(cnpjBaseEl) cnpjBaseEl.value='';
+      if(cargoEl) cargoEl.value='';
+      if(expectativaEl) expectativaEl.value='';
+      if(doresEl) doresEl.value='';
+      var _od=document.getElementById('diag_outrosDores'); if(_od) _od.value='';
+      var _ec=document.getElementById('diag_expectativaCustom'); if(_ec) _ec.value='';
+      var outrosEl2=document.getElementById('diag_outrosDores'); if(outrosEl2) outrosEl2.value='';
+      var expCust2=document.getElementById('diag_expectativaCustom'); if(expCust2) expCust2.value='';
       return;
     }
 
-    // Preenche automaticamente
-    if(nomeEl) nomeEl.value=encontrado.nomeEmpresa||encontrado.empresa||'';
+    // ===== RESGATA TODOS OS CAMPOS DO CADASTRO PÚBLICO =====
+    if(nomeEl) nomeEl.value=encontrado.nomeEmpresa||encontrado.empresa||encontrado.razaoSocial||encontrado.razao||'';
     if(respEl) respEl.value=encontrado.responsavel||'';
-    if(telEl) telEl.value=encontrado.telefoneCelular||encontrado.telefone||'';
-    var cnpjBaseEl=document.getElementById('diag_cnpjBase'); if(cnpjBaseEl) cnpjBaseEl.value=encontrado.cnpjMask||encontrado.cnpj||'';
+    if(telEl) telEl.value=encontrado.telefoneCelular||encontrado.telefone||encontrado.celular||'';
     if(emailEl) emailEl.value=encontrado.email||'';
+    if(cnpjBaseEl) cnpjBaseEl.value=encontrado.cnpjMask||encontrado.cnpj||maskCNPJ(cnpjDigits);
+    if(cargoEl) cargoEl.value=encontrado.cargo||'';
+    if(expectativaEl) expectativaEl.value=encontrado.expectativa||encontrado.expectativaCustom||'';
+    // dores
+    var doresStr='';
+    var outrosDoresStr='';
+    var expectativaCustomStr='';
+    if(encontrado.doresOrdem && Array.isArray(encontrado.doresOrdem)) doresStr = encontrado.doresOrdem.join(' → ');
+    else if(encontrado.dores && Array.isArray(encontrado.dores)) doresStr = encontrado.dores.join(', ');
+    if(encontrado.outrosDores) { outrosDoresStr = encontrado.outrosDores; }
+    if(encontrado.expectativaCustom) { expectativaCustomStr = encontrado.expectativaCustom; }
+    if(doresEl) doresEl.value = doresStr;
+    var outrosEl=document.getElementById('diag_outrosDores');
+    if(outrosEl) outrosEl.value = outrosDoresStr || '';
+    var expCustomEl=document.getElementById('diag_expectativaCustom');
+    if(expCustomEl) expCustomEl.value = expectativaCustomStr || (encontrado.expectativa==='Outras' ? (encontrado.expectativaCustom||'') : '');
+    // Se expectativa for Outras, mostra detalhe no campo expectativa também
+    if(encontrado.expectativa==='Outras' && expectativaCustomStr){
+      if(expectativaEl) expectativaEl.value = 'Outras - ' + expectativaCustomStr;
+    }
 
-    // Mostra lead info
+    // Campos que foram movidos para Bloco 2, mas se já existirem no cadastro, preenche também
+    // Se cadastro futuro tiver segmento/regiao/operacao, resgata
+    var segEl=document.getElementById('diag_segmento');
+    var regEl=document.getElementById('diag_regiao');
+    var opEl=document.getElementById('diag_tipoOperacao');
+    if(segEl && encontrado.segmento) segEl.value = encontrado.segmento;
+    if(segEl && encontrado.segmentoPredominante) segEl.value = encontrado.segmentoPredominante;
+    if(regEl && encontrado.regiao) regEl.value = encontrado.regiao;
+    if(regEl && encontrado.regiaoPredominante) regEl.value = encontrado.regiaoPredominante;
+    if(opEl && encontrado.operacao) opEl.value = encontrado.operacao;
+    if(opEl && encontrado.tipoOperacao) opEl.value = encontrado.tipoOperacao;
+    if(opEl && encontrado.tipoOperacaoPredominante) opEl.value = encontrado.tipoOperacaoPredominante;
+
+    // Se diagnóstico já salvo anteriormente no lead, restaura também todos os campos de diagnóstico
+    if(encontrado.diagnostico){
+      var diag=encontrado.diagnostico;
+      Object.keys(diag).forEach(function(k){
+        var el=document.getElementById(k);
+        if(el && k!=='cnpj' && !k.startsWith('diag_cnpj')){ // não sobrescreve CNPJ buscado
+          // só preenche se ainda vazio ou se vier do diagnóstico salvo
+          if(!el.value || el.id==='diag_segmento' || el.id==='diag_regiao' || el.id==='diag_tipoOperacao'){
+            el.value = diag[k];
+          }
+        }
+        // mapeamento legado
+        var mapId = 'diag_'+k;
+        var el2=document.getElementById(mapId);
+        if(el2 && !el2.value) el2.value = diag[k];
+      });
+      // mapeamento específico para os 3 movidos
+      if(diag.segmento && segEl) segEl.value = diag.segmento;
+      if(diag.regiao && regEl) regEl.value = diag.regiao;
+      if(diag.tipoOperacao && opEl) opEl.value = diag.tipoOperacao;
+      if(diag.qtdVeiculos){ var q=document.getElementById('diag_qtdVeiculos'); if(q) q.value=diag.qtdVeiculos; }
+      if(diag.kmMensal){ var km=document.getElementById('diag_kmMensal'); if(km) km.value=diag.kmMensal; }
+    }
+
     if(leadInfo){
       leadInfo.classList.remove('hidden');
-      leadInfo.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">✅</span><b>Cadastro encontrado - dados resgatados automaticamente:</b></div>'+
+      leadInfo.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">✅</span><b>Cadastro (público) encontrado - TODOS os campos resgatados:</b></div>'+
         '<div style="margin-top:6px;font-size:11px">Empresa: <b>'+(encontrado.nomeEmpresa||'')+'</b> | Responsável: <b>'+(encontrado.responsavel||'')+'</b> | Cargo: <b>'+(encontrado.cargo||'')+'</b><br>'+
-        'Dores: '+(encontrado.doresOrdem||encontrado.dores||[]).slice(0,3).join(' → ')+' | Expectativa: '+(encontrado.expectativa||'')+'</div>'+
-        '<div style="margin-top:6px;font-size:10px;color:#166534">Complete os campos faltantes abaixo (qtd veículos, km, operação, etc) e envie para análise consultiva.</div>';
+        'CNPJ: '+(encontrado.cnpjMask||'')+' | Email: '+(encontrado.email||'')+' | Tel: '+(encontrado.telefoneCelular||encontrado.telefone||'')+'<br>'+
+        'Dores: '+(doresStr|| (encontrado.dores||[]).slice(0,3).join(' → '))+' | Expectativa: '+(encontrado.expectativa||'')+'</div>'+
+        '<div style="margin-top:6px;font-size:10px;color:#166534">✔ Bloco 1 preenchido com dados do CADASTRO público + ✔ Bloco 2 já contém Segmento/Região/Tipo Operação (movidos do Bloco 1). Complete o restante e envie.</div>';
     }
 
     if(msg){
-      msg.textContent='✅ Dados resgatados com sucesso! Complete os campos restantes e envie diagnóstico.';
+      msg.textContent='✅ CNPJ '+maskCNPJ(cnpjDigits)+' encontrado! Todos os campos do CADASTRO (público) foram resgatados para o Bloco 1. Segmento/Região/Operação agora estão no Bloco 2.';
       msg.style.color='#16a34a';
       msg.style.fontWeight='700';
     }
 
-    // Se tiver diagnóstico já salvo, preenche também
-    if(encontrado.diagnostico){
-      var diag=encontrado.diagnostico;
-      var map={
-        'diag_qtdVeiculos': diag.qtdVeiculos,
-        'diag_kmMensal': diag.kmMensal,
-        'diag_idadeFrota': diag.idadeFrota,
-        'diag_frotaPropria': diag.frotaPropria,
-        'diag_telemetria': diag.telemetria,
-        'diag_sistema': diag.sistema,
-        'diag_matFrota': diag.matFrota,
-        'diag_ctrlPressao': diag.ctrlPressao,
-        'diag_freqCalib': diag.freqCalib,
-        'diag_cpkAtual': diag.cpkAtual,
-        'diag_cpkMeta': diag.cpkMeta,
-        'diag_vidaUtil': diag.vidaUtil,
-        'diag_descarte': diag.descarte,
-        'diag_custoPneus': diag.custoPneus,
-        'diag_consumoAtual': diag.consumoAtual,
-        'diag_consumoMeta': diag.consumoMeta,
-        'diag_precoDiesel': diag.precoDiesel,
-        'diag_ctrlComb': diag.ctrlComb,
-        'diag_varConsumo': diag.varConsumo,
-        'diag_alinh': diag.alinh,
-        'diag_percCorretiva': diag.percCorretiva,
-        'diag_custoManut': diag.custoManut,
-        'diag_custoManutMeta': diag.custoManutMeta,
-        'diag_frotaParada': diag.frotaParada,
-        'diag_qtdMotoristas': diag.qtdMotoristas,
-        'diag_turnover': diag.turnover,
-        'diag_multasMes': diag.multasMes,
-        'diag_custoMulta': diag.custoMulta,
-        'diag_dispAtual': diag.dispAtual,
-        'diag_dispMeta': diag.dispMeta,
-        'diag_ociosidade': diag.ociosidade
-      };
-      Object.keys(map).forEach(function(id){
-        var el=document.getElementById(id);
-        if(el && map[id]!==undefined && map[id]!=='' && map[id]!==null){
-          el.value=map[id];
+    // dispara cálculos estáveis se existirem
+    if(window.calcularEconomiasEstavel) setTimeout(window.calcularEconomiasEstavel, 300);
+    console.log('V108 - cadastro resgatado:', encontrado);
+  };
+
+  // Auto-busca ao digitar 14 dígitos
+  document.addEventListener('DOMContentLoaded', function(){
+    var el=document.getElementById('diag_cnpj');
+    if(el){
+      el.addEventListener('blur', function(){ if(cleanDigits(this.value).length===14) window.buscarCNPJDiagnostico(); });
+      el.addEventListener('input', function(){
+        var d=cleanDigits(this.value);
+        if(d.length===14){
+          setTimeout(function(){ window.buscarCNPJDiagnostico(); }, 400);
         }
       });
     }
-
-    console.log('V99: diagnóstico resgatou', encontrado.cnpjMask);
-  };
-
-  // Auto-busca ao digitar CNPJ completo
-  function setupDiagAutoBusca(){
-    var input=document.getElementById('diag_cnpj');
-    if(!input) return;
-    if(input.dataset.v99Listener) return;
-    input.dataset.v99Listener='1';
-
-    // Máscara CNPJ no diagnóstico também
-    input.addEventListener('input', function(e){
-      var v=cleanDigits(this.value).slice(0,14);
-      this.value=maskCNPJ(v);
-      if(v.length===14){
-        setTimeout(window.buscarCNPJDiagnostico, 300);
-      }
-    });
-
-    input.addEventListener('blur', function(){
-      var v=cleanDigits(this.value);
-      if(v.length===14){
-        window.buscarCNPJDiagnostico();
-      }
-    });
-
-    // Enter também busca
-    input.addEventListener('keydown', function(e){
-      if(e.key==='Enter'){
-        e.preventDefault();
-        window.buscarCNPJDiagnostico();
-      }
-    });
-
-    console.log('V99 auto-busca diagnóstico configurada');
-  }
-
-  // Inicializa
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded', setupDiagAutoBusca);
-  } else {
-    setupDiagAutoBusca();
-  }
-  setTimeout(setupDiagAutoBusca, 800);
-  setTimeout(setupDiagAutoBusca, 2000);
-
-  // Também quando trocar para aba diagnóstico, tenta focar
-  var observerTab=setInterval(function(){
-    var tabDiag=document.getElementById('tab-diagnostico');
-    if(tabDiag && !tabDiag.classList.contains('hidden')){
-      setupDiagAutoBusca();
-    }
-  }, 2000);
+  });
 })();
+
 </script>
 
 
@@ -3399,7 +3562,7 @@ setTimeout(function(){
       },
       'parecer_gerado': {
         nome: '4️⃣ Parecer Gerado - Proposta com valores',
-        whats: `${resp}, parecer da ${empresa} finalizado! Economia potencial ${economia? formatarMoeda(economia)+'/mês' : ''}. Posso apresentar 20 min? DITAMAR CARDOSO`,
+        whats: `${resp}, parecer da ${empresa} finalizado! Economia potencial R$ ${economia? formatarMoeda(economia)+'/mês' : ''}. Posso apresentar 20 min? DITAMAR CARDOSO`,
         emailAssunto: `Parecer técnico ${empresa} - Economia ${economia? formatarMoeda(economia)+'/mês' : ''}`,
         emailCorpo: `<div style="font-family:Arial"><div style="text-align:center"><img src="${data_uri}" style="max-width:280px"><hr style="border:1px solid #d4af37"></div><h3>Parecer Técnico - ${empresa}</h3><p>Economia estimada: <b>${economia? formatarMoeda(economia)+'/mês ('+formatarMoeda(Number(economia)*12)+'/ano)' : ''}</b></p><div style="text-align:center;margin-top:20px"><img src="${data_uri}" style="max-width:220px"><br><b>DITAMAR CARDOSO</b><br>Representante Comercial e Consultor Financeiro</div></div>`
       },
@@ -4073,15 +4236,7 @@ console.log('V105 estável sem oscilação carregado');
 <script>
 // V106 - CNPJ BASE + REGIÃO SELECT + FORMATAÇÃO ESTÁVEL PONTO MILHAR + VÍRGULA DECIMAL
 (function(){
-function parseNum(s){
-  if(!s) return 0;
-  s=String(s).replace(/R\$\s*/g,'').trim();
-  if(s.includes('.') && s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); }
-  else if(s.includes(',')){ s=s.replace(',','.'); }
-  else if((s.match(/\./g)||[]).length>1){ s=s.replace(/\./g,''); }
-  var n=parseFloat(s);
-  return isNaN(n)?0:n;
-}
+function parseNum(s){ if(!s) return 0; s=String(s).replace(/R\$\s*/g,'').trim(); if(s.includes('.') && s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); } else if(s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); } else { if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,''); } else if((s.match(/\./g)||[]).length>1){ s=s.replace(/\./g,''); } else { var parts=s.split('.'); if(parts.length===2 && parts[1].length===3){ var test=parseFloat(s); if(!isNaN(test) && test<100){ var maybe=parseInt(parts[0]+parts[1],10); if(maybe>=1000){ s=String(maybe); } } } } } var n=parseFloat(s); return isNaN(n)?0:n; }
 function formatComMilhar(n, dec){
   if(isNaN(n)||n===0) return '';
   dec = dec!==undefined?dec:0;
@@ -4093,7 +4248,7 @@ function formatInteiroMilhar(n){
   return Math.round(n).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
 }
 
-// Estabiliza formatação dos campos auto listados: km pós recapagem; Vida útil km; Economia potencial pneus/mês; km total frota/mês; KM médio/mês/veículo; Qtd próprios; Qtd agregados; Economia potencial combustível/mês; Litros economia/mês; Quebras 12m; Economia potencial manutenção/mês; Qtd motoristas; Economia potencial multas/mês
+// Estabiliza formatação dos campos auto listados: km pós recapagem; Vida útil km; Economia potencial R$ pneus/mês; km total frota/mês; KM médio/mês/veículo; Qtd próprios; Qtd agregados; Economia potencial R$ combustível/mês; Litros economia/mês; Quebras 12m; Economia potencial R$ manutenção/mês; Qtd motoristas; Economia potencial R$ multas/mês
 var camposMilhar = [
   'diag_kmPosRecap','diag_vidaUtil','diag_economiaPneusCalc','diag_kmTotalCalc','diag_kmMensal','diag_qtdProprios','diag_qtdAgregados','diag_economiaCombCalc','diag_litrosEconomiaCalc','diag_quebras12m','diag_economiaManutCalc','diag_qtdMotoristas','diag_economiaMultasCalc','diag_qtdVeiculos','diag_kmVazioCalc'
 ];
@@ -4102,30 +4257,25 @@ function formatarCamposMilharEstavel(){
   camposMilhar.forEach(function(id){
     var el=document.getElementById(id);
     if(!el) return;
+    if(el.matches(':focus')) return;
     var raw = el.dataset.rawNum || el.value;
+    if(!raw) return;
     var num = parseNum(raw);
     if(isNaN(num)||num===0) return;
+    if(String(raw).replace(/\D/g,'')==='1000' && num===1){ num=1000; }
     var isEconomia = id.includes('economia');
-    var dec = isEconomia ? 2 : 0;
-    // km pós recapagem e vida útil sem decimal, economia com 2 decimais e vírgula
     var novo;
-    if(isEconomia){
-      novo = 'R$ ' + formatComMilhar(num, 2);
-    } else if(id.includes('km') || id.includes('Km') || id.includes('Vida') || id.includes('vidaUtil')){
-      // Vida útil e km com ponto milhar, sem decimal
-      novo = formatInteiroMilhar(num);
-      if(id.toLowerCase().includes('km') && !novo.includes('km') && !isEconomia){
-        // mantém só número formatado, sem R$
-      }
-    } else {
-      novo = formatInteiroMilhar(num);
-    }
-    // Evita oscilação: só atualiza se diferente
+    if(isEconomia){ novo = 'R$ ' + formatComMilhar(num, 2); } else { novo = formatInteiroMilhar(num); }
     if(el.value!==novo && !el.matches(':focus')){
-      el.value=novo;
+      var atualNum = parseNum(el.value);
+      if(Math.abs(atualNum - num) > 0.01 || el.value.length<3){
+        el.value=novo;
+        el.dataset.rawNum=String(num);
+      }
     }
   });
 }
+
 
 // CNPJ base - preenche com CNPJ resgatado
 var originalBuscar = window.buscarCNPJDiagnostico;
@@ -4148,6 +4298,1639 @@ window.buscarCNPJDiagnostico = function(){
 setInterval(formatarCamposMilharEstavel, 1500);
 
 console.log('V106 - região select, CNPJ base, formatação milhar estável com vírgula');
+})();
+</script>
+
+
+<script>
+// ===== V110 FINAL - SENHA CONSULTOR 8966 FIXA + ECONOMIAS RESTRITAS =====
+(function(){
+  const SENHA_CONSULTOR = "8966";
+  console.log('V110: senha consultor fixa 8966 + economias restritas');
+
+  // Sobrescreve verificação de senha para aceitar apenas 8966
+  window.verificarSenha = function(){
+    var input = document.getElementById('senhaConsultor');
+    var senha = input ? input.value.trim() : '';
+    var err = document.getElementById('errLogin');
+    if(senha === SENHA_CONSULTOR){
+      window.isConsultor = true;
+      localStorage.setItem('isConsultor_v7','true');
+      document.body.classList.add('is-consultor');
+      var modal = document.getElementById('loginModal');
+      if(modal){ modal.style.display='none'; modal.classList.remove('show'); }
+      document.querySelectorAll('.tab-btn.restricted').forEach(function(btn){
+        btn.classList.remove('hidden');
+        btn.style.display='inline-flex';
+      });
+      var btnLogout = document.getElementById('btnLogout');
+      var link = document.getElementById('linkConsultor');
+      if(btnLogout){ btnLogout.classList.remove('hidden'); btnLogout.style.display='inline-block'; }
+      if(link){ link.style.display='none'; }
+      if(err){ err.classList.add('hidden'); err.textContent=''; }
+      // mostra economias
+      document.querySelectorAll('.restricted-economia').forEach(function(el){
+        el.classList.remove('overlay-lock');
+      });
+      console.log('Consultor autenticado V110 - senha 8966 correta');
+      if(window.renderLista) window.renderLista();
+      // recalcula economias agora que liberado
+      if(window.calcularEconomiasEstavel) window.calcularEconomiasEstavel();
+    } else {
+      if(err){
+        err.textContent = '❌ Senha incorreta. Acesso restrito ao consultor.';
+        err.classList.remove('hidden');
+        err.style.display='block';
+        err.style.color='#dc2626';
+      }
+      // limpa campo
+      if(input){ input.value=''; input.focus(); }
+      // não libera
+      window.isConsultor = false;
+      localStorage.setItem('isConsultor_v7','false');
+    }
+  };
+
+  // Garante que input senha é tipo password e não mostra dica
+  function secureSenhaInput(){
+    var inp = document.getElementById('senhaConsultor');
+    if(inp){
+      inp.type = 'password';
+      inp.placeholder = 'Senha consultor';
+      inp.autocomplete = 'off';
+      // remove qualquer atributo que mostre senha
+      inp.removeAttribute('value');
+      // enter para login
+      if(!inp.dataset.v110){
+        inp.dataset.v110='1';
+        inp.addEventListener('keydown', function(e){
+          if(e.key==='Enter'){ e.preventDefault(); window.verificarSenha(); }
+        });
+      }
+    }
+    // esconde qualquer hint que mostre 8966
+    document.querySelectorAll('.senha-hint, [id*="senha"] .hint').forEach(function(el){ el.style.display='none'; });
+  }
+
+  // Gerencia visibilidade de economias baseado em isConsultor
+  function aplicarRestricaoEconomias(){
+    var isCons = window.isConsultor || localStorage.getItem('isConsultor_v7')==='true';
+    if(isCons){
+      document.body.classList.add('is-consultor');
+    } else {
+      document.body.classList.remove('is-consultor');
+      // garante que campos de economia não mostrem valores para cliente
+      // mas mantém cálculo interno para quando consultor logar
+    }
+  }
+
+  // Logout correto
+  window.fazerLogoutConsultor = function(){
+    window.isConsultor = false;
+    localStorage.setItem('isConsultor_v7','false');
+    document.body.classList.remove('is-consultor');
+    document.querySelectorAll('.tab-btn.restricted').forEach(function(btn){
+      if(btn.id!=='btnCadastro'){
+        btn.classList.add('hidden');
+        btn.style.display='none';
+      }
+    });
+    var btnLogout=document.getElementById('btnLogout');
+    if(btnLogout){ btnLogout.classList.add('hidden'); btnLogout.style.display='none'; }
+    var link=document.getElementById('linkConsultor');
+    if(link){ link.style.display='inline'; }
+    var btnCad=document.getElementById('btnCadastro');
+    if(btnCad) btnCad.click();
+  };
+
+  // Compatibilidade com botoes antigos que chamavam logout direto
+  var btnLogoutEl = document.getElementById('btnLogout');
+  if(btnLogoutEl && !btnLogoutEl.dataset.v110logout){
+    btnLogoutEl.dataset.v110logout='1';
+    btnLogoutEl.addEventListener('click', function(e){
+      e.preventDefault();
+      window.fazerLogoutConsultor();
+    });
+  }
+
+  // Inicialização
+  document.addEventListener('DOMContentLoaded', function(){
+    secureSenhaInput();
+    aplicarRestricaoEconomias();
+  });
+  setTimeout(function(){
+    secureSenhaInput();
+    aplicarRestricaoEconomias();
+  }, 800);
+  setInterval(function(){
+    secureSenhaInput();
+    aplicarRestricaoEconomias();
+  }, 2000);
+
+  // Garante que ao calcular economias, se não for consultor, não mostra na tela (blur já faz)
+  var origCalc = window.calcularEconomiasEstavel;
+  if(origCalc){
+    window.calcularEconomiasEstavel = function(){
+      origCalc();
+      aplicarRestricaoEconomias();
+    };
+  }
+
+  console.log('V110 patch aplicado: senha 8966 + economias ocultas para cliente');
+})();
+</script>
+
+
+<script>
+
+// V112 - CALCULOS AUTOMATICOS CORRIGIDOS + (auto) + CORES DIFERENCIADAS
+(function(){
+  console.log('V112: auto cálculos corrigidos');
+
+  function toNum(v){
+    if(v==null) return 0;
+    var s=String(v).trim();
+    if(!s) return 0;
+    // remove R$, %, pontos milhar
+    s=s.replace(/R\$\s*/g,'').replace(/%/g,'').trim();
+    // pt-BR: 1.200.000,00 -> 1200000.00
+    if(s.includes('.') && s.includes(',')){
+      s=s.replace(/\./g,'').replace(',','.');
+    } else if(s.includes(',')){
+      s=s.replace(/\./g,'').replace(',','.');
+    } else {
+      // se formato 1.000 (milhar)
+      if(/^\d{1,3}(\.\d{3})+$/.test(s)){
+        s=s.replace(/\./g,'');
+      }
+    }
+    var n=parseFloat(s);
+    return isNaN(n)?0:n;
+  }
+
+  function formatBR(n, dec){
+    dec = dec==null?0:dec;
+    return n.toLocaleString('pt-BR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  }
+
+  // % Frota própria = (Qtd próprios / Qtd Veículos) *100
+  function calcFrotaPropriaV112(){
+    var qtdVeic = toNum(document.getElementById('diag_qtdVeiculos')?.value);
+    var qtdProp = toNum(document.getElementById('diag_qtdProprios')?.value);
+    var el = document.getElementById('diag_frotaPropria');
+    if(!el) return;
+    if(qtdVeic>0){
+      var perc = (qtdProp / qtdVeic) * 100;
+      if(perc>100) perc=100;
+      if(perc<0) perc=0;
+      if(!el.matches(':focus')){
+        el.value = formatBR(perc,1).replace('.',',') + '%';
+        el.dataset.rawNum = String(perc);
+        el.title = 'CÁLCULO AUTOMÁTICO V112: (Qtd próprios '+qtdProp+' / Qtd Veículos '+qtdVeic+') ×100 = '+perc.toFixed(1)+'% | TOTAL, percentual da frota que é própria';
+      }
+    } else {
+      if(!el.matches(':focus')) el.value='';
+    }
+  }
+
+  // Ociosidade % = 100 - Disponibilidade atual % - % frota parada? 
+  // Lógica V112: Ociosidade = 100 - Disponibilidade atual
+  // Se disponibilidade 82%, ociosidade 18%. Se tem frota parada 8%, ociosidade já inclui? Simplificado: 100 - dispAtual
+  function calcOciosidadeV112(){
+    var dispAtual = toNum(document.getElementById('diag_dispAtual')?.value);
+    var frotaParada = toNum(document.getElementById('diag_frotaParada')?.value);
+    var el = document.getElementById('diag_ociosidade');
+    if(!el) return;
+    if(dispAtual>0){
+      var ocios = 100 - dispAtual;
+      // Se quiser considerar frota parada separada, poderia ser: ocios = 100 - dispAtual - frotaParada, mas mantendo simples: 100 - dispAtual
+      // Vamos usar: Ociosidade = 100 - Disponibilidade atual (total, % do tempo que frota não está disponível para faturar)
+      if(!el.matches(':focus')){
+        el.value = formatBR(ocios,1).replace('.',',') + '%';
+        el.dataset.rawNum = String(ocios);
+        el.title = 'CÁLCULO AUTOMÁTICO V112: 100% - Disponibilidade atual '+dispAtual+'% = '+ocios.toFixed(1)+'% | TOTAL, percentual de ociosidade da frota (tempo sem uso produtivo). Se disponibilidade 82%, ociosidade 18%.';
+      }
+    }
+  }
+
+  // Km total e Km vazio (já existente, mas reforçado)
+  function calcKmV112(){
+    var qtd = toNum(document.getElementById('diag_qtdVeiculos')?.value);
+    var kmMedio = toNum(document.getElementById('diag_kmMensal')?.value);
+    var percVazio = toNum(document.getElementById('diag_percKmVazio')?.value);
+    var kmTotal = qtd * kmMedio;
+    var kmVazio = kmTotal * (percVazio/100);
+    var elTotal=document.getElementById('diag_kmTotalCalc');
+    var elVazio=document.getElementById('diag_kmVazioCalc');
+    if(elTotal && !elTotal.matches(':focus')){
+      elTotal.value = kmTotal? formatBR(kmTotal,0) : '';
+      elTotal.title = 'CÁLCULO AUTOMÁTICO: Qtd Veículos ('+qtd+') × KM médio/mês/veículo ('+formatBR(kmMedio,0)+') = '+formatBR(kmTotal,0)+' km/mês | TOTAL da frota, mensal';
+    }
+    if(elVazio && !elVazio.matches(':focus')){
+      elVazio.value = kmVazio? formatBR(kmVazio,0) : '';
+      elVazio.title = 'CÁLCULO AUTOMÁTICO: Km total ('+formatBR(kmTotal,0)+') × % km vazio ('+percVazio+'%) = '+formatBR(kmVazio,0)+' km/mês vazio | TOTAL mensal, desperdício sem receita';
+    }
+  }
+
+  // Receita por km R$ = Receita mensal / Km total
+  // É TOTAL (não por veículo), R$ por km rodado total da frota
+  function calcReceitaKmV112(){
+    var receitaMensal = toNum(document.getElementById('diag_receitaMensal')?.value);
+    var kmTotal = 0;
+    var qtd = toNum(document.getElementById('diag_qtdVeiculos')?.value);
+    var kmMedio = toNum(document.getElementById('diag_kmMensal')?.value);
+    kmTotal = qtd * kmMedio;
+    var el=document.getElementById('diag_receitaKm');
+    if(!el) return;
+    if(kmTotal>0 && receitaMensal>0){
+      var recKm = receitaMensal / kmTotal;
+      if(!el.matches(':focus')){
+        el.value = 'R$ ' + formatBR(recKm,3).replace('.',',');
+        el.dataset.rawNum = String(recKm);
+        el.title = 'CÁLCULO AUTOMÁTICO V112: Receita mensal TOTAL R$ '+formatBR(receitaMensal,2)+' / Km total '+formatBR(kmTotal,0)+' km = R$ '+recKm.toFixed(3)+'/km | TOTAL da frota, R$ por km rodado (média total, mensal). NÃO é por veículo, é total dividido por km total.';
+      }
+    }
+  }
+
+  // Liga listeners
+  function setupAutoV112(){
+    var ids=['diag_qtdVeiculos','diag_qtdProprios','diag_dispAtual','diag_frotaParada','diag_kmMensal','diag_percKmVazio','diag_receitaMensal'];
+    ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el && !el.dataset.v112auto){
+        el.dataset.v112auto='1';
+        el.addEventListener('input', function(){
+          setTimeout(function(){
+            calcFrotaPropriaV112();
+            calcOciosidadeV112();
+            calcKmV112();
+            calcReceitaKmV112();
+          }, 200);
+        });
+        el.addEventListener('change', function(){
+          calcFrotaPropriaV112();
+          calcOciosidadeV112();
+          calcKmV112();
+          calcReceitaKmV112();
+        });
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    setupAutoV112();
+    setTimeout(function(){
+      calcFrotaPropriaV112();
+      calcOciosidadeV112();
+      calcKmV112();
+      calcReceitaKmV112();
+    }, 800);
+  });
+  setInterval(function(){
+    setupAutoV112();
+    calcFrotaPropriaV112();
+    calcOciosidadeV112();
+    calcKmV112();
+    calcReceitaKmV112();
+  }, 2000);
+
+  window.calcFrotaPropriaV112=calcFrotaPropriaV112;
+  window.calcOciosidadeV112=calcOciosidadeV112;
+  window.calcKmV112=calcKmV112;
+  window.calcReceitaKmV112=calcReceitaKmV112;
+})();
+
+
+// V112 - DETALHAMENTO COMPLETO DE TODOS OS CAMPOS - SEM DÚVIDAS
+(function(){
+  const dicasV112 = {
+    'diag_cnpj': 'CNPJ da empresa cliente - 14 dígitos. TOTAL por empresa. Chave única que resgata cadastro público. Ex: 00.000.000/0000-00. Mensal não, é identificador.',
+    'diag_nomeEmpresa': 'Razão Social / Nome Fantasia - TOTAL da empresa. Resgatado do cadastro público. Conferência.',
+    'diag_responsavel': 'Nome do responsável pela frota - TOTAL, pessoa física responsável. Resgatado.',
+    'diag_telefone': 'Celular/WhatsApp do responsável - TOTAL, número com DDD. Resgatado.',
+    'diag_email': 'E-mail do responsável - TOTAL por empresa. Resgatado.',
+    'diag_cnpjBase': 'CNPJ Base (8 primeiros dígitos) - TOTAL, identifica matriz para agrupar filiais. Ex: 00.000.000. Calculado automaticamente do CNPJ.',
+    'diag_cargo': 'Cargo do responsável - TOTAL, ex: Diretor, Gerente de Frota. Resgatado.',
+    'diag_expectativa': 'Expectativa principal - TOTAL por empresa, ex: Reduzir custo operacional. Resgatado. Campo ampliado textarea.',
+    'diag_expectativaCustom': 'Detalhamento quando expectativa = Outras - TOTAL, texto livre escrito pelo cliente. Campo ampliado 100px para caber texto completo. Mensal não, é descrição qualitativa.',
+    'diag_dores': 'Principais dores ordenadas por prioridade - TOTAL por empresa, lista de dores separadas por →. Ex: Custo combustível → Pneus → Manutenção. Campo ampliado textarea 90px.',
+    'diag_outrosDores': 'Detalhamento Outras dores - TOTAL, texto livre quando cliente marcou Outras.',
+    'diag_segmento': 'Segmento predominante - TOTAL da frota, ex: Transporte carga geral, Agro, Construção, Químico, Refrigerado. Campo movido do Bloco 1 para Bloco 2. Obrigatório.',
+    'diag_regiao': 'Região predominante - TOTAL da operação, ex: Sudeste, Sul, Centro-Oeste, Nordeste, Norte, Nacional. Onde a frota roda mais. Movido Bloco 1→2.',
+    'diag_tipoOperacao': 'Tipo operação predominante - TOTAL, ex: Longa, Média, Urbana, Mista, Rodoviário Longa, Last Mile. Movido Bloco 1→2.',
+    'diag_qtdVeiculos': 'Qtd Veículos pesados - TOTAL da frota, número inteiro, ex: 45 ou 1000. Se digitar 1000 mantém 1000 (bug corrigido). Mensal não, é total atual da frota.',
+    'diag_kmMensal': 'KM médio/mês/veículo - MÉDIA por veículo, mensal. Ex: 8.000 km/mês por veículo. Usado para calcular km total.',
+    'diag_idadeFrota': 'Idade média frota anos - MÉDIA por veículo, em anos, ex: 4.5 anos. Média aritmética da idade de todos veículos.',
+    'diag_frotaPropria': 'CÁLCULO AUTOMÁTICO V112 - % Frota própria - (auto) - TOTAL, percentual. Fórmula: (Qtd próprios / Qtd Veículos) ×100. Ex: 30 próprios /45 total =66,7%. Cor diferenciada azul. TOTAL, mensal não, é percentual atual.',
+    'diag_matFrota': 'Maturidade gestão 1-5 - TOTAL por empresa, nota de 1 a 5. 1=baixa maturidade, 5=alta. Avaliação qualitativa.',
+    'diag_frotaParada': '% frota parada quebra - TOTAL, percentual mensal médio da frota parada por quebra. Ex: 8%. Mensal, percentual.',
+    'diag_dispAtual': 'Disponibilidade atual % - TOTAL, percentual da frota disponível para uso. Ex: 82% disponível. Mensal, percentual. Usado para calcular ociosidade automaticamente.',
+    'diag_dispMeta': 'Disponibilidade meta % - TOTAL, meta desejada de disponibilidade. Ex: 92%. Mensal.',
+    'diag_ociosidade': 'CÁLCULO AUTOMÁTICO V112 - Ociosidade % - (auto) - TOTAL, percentual. Fórmula: 100% - Disponibilidade atual %. Ex: 100-82=18% ociosa. Cor diferenciada azul, readonly. TOTAL mensal, percentual de tempo sem uso produtivo. Se disponibilidade 82%, ociosidade 18%.',
+    'diag_diasDisponiveis': 'Dias/mês disponível - TOTAL, número de dias que frota fica disponível por mês. Ex: 26 dias/mês. Mensal.',
+    'diag_valorMedioVeiculo': 'Valor médio veículo R$ - MÉDIA por veículo, total por unidade. Ex: R$ 350.000,00 por veículo. Valor de mercado médio.',
+    'diag_composicaoFrota': 'Composição frota - TOTAL, descrição livre: ex: 20 truck, 15 LS, 10 6x4. Total da frota.',
+    'diag_qtdProprios': 'Qtd próprios - TOTAL da frota, número inteiro de veículos próprios. Ex: 30. Usado para calcular % frota própria automaticamente. Mensal não, total atual.',
+    'diag_qtdAgregados': 'Qtd agregados - TOTAL da frota, número de veículos agregados/terceiros. Ex: 15. Total atual.',
+    'diag_receitaMensal': 'Receita mensal R$ - TOTAL da operação, mensal, R$ total faturado por mês por toda frota. Ex: R$ 1.200.000,00/mês. TOTAL, mensal.',
+    'diag_receitaKm': 'CÁLCULO AUTOMÁTICO V112 - Receita por km R$ - (auto) - TOTAL, R$ por km. Fórmula: Receita mensal TOTAL / Km total frota/mês. Ex: R$ 1.200.000 / 360.000 km = R$ 3,333/km. É TOTAL (não por veículo), é média total da frota por km rodado, mensal. Cor diferenciada azul, readonly.',
+    'diag_percKmVazio': '% km vazio - TOTAL, percentual de km rodado vazio (sem carga). Ex: 18%. Mensal. Usado para calcular km vazio/mês.',
+    'diag_viagensMes': 'Viagens/mês - TOTAL da frota, número total de viagens por mês de toda frota. Ex: 200 viagens/mês. Mensal, total.',
+    'diag_cargaMedia': 'Carga média ton - MÉDIA por viagem, toneladas. Ex: 15 ton por viagem. Média.',
+    'diag_kmTotalCalc': 'CÁLCULO AUTOMÁTICO - Km total frota/mês - (auto) - TOTAL, km/mês. Fórmula: Qtd Veículos × KM médio/mês/veículo. Ex: 45×8.000=360.000 km/mês. TOTAL mensal, cor azul.',
+    'diag_kmVazioCalc': 'CÁLCULO AUTOMÁTICO - Km vazio/mês - (auto) - TOTAL, km/mês vazio. Fórmula: Km total × (% km vazio /100). Ex: 360.000×18%=64.800 km/mês vazio. É desperdício sem receita. TOTAL mensal.',
+    'diag_ctrlPressao': 'Controla pressão? - TOTAL por empresa, ex: Sim diário, Sim semanal, Não controla. Qualitativo.',
+    'diag_freqCalib': 'Freq calibragem - TOTAL, frequência de calibragem pneus: Diária, Semanal, Quinzenal, Não faz.',
+    'diag_alinh': 'Freq alinhamento - TOTAL, ex: A cada 10k, 20k, Só quando precisa.',
+    'diag_cpkAtual': 'CPK médio atual R$/km - MÉDIA por km, custo por km de pneus atual. Ex: R$ 0,085/km. Média por km rodado.',
+    'diag_cpkMeta': 'CPK médio meta R$/km - MÉDIA por km, meta desejada. Ex: R$ 0,055/km.',
+    'diag_vidaUtil': 'Vida útil km - MÉDIA por pneu, km. Ex: 80.000 km por pneu. Média.',
+    'diag_descarte': '% descarte - TOTAL, percentual de pneus descartados. Ex: 25%.',
+    'diag_custoPneus': 'Custo mensal pneus R$ - TOTAL mensal, R$ total gasto com pneus por mês toda frota. Ex: R$ 45.000/mês. TOTAL mensal.',
+    'diag_economiaPneusCalc': 'CÁLCULO AUTOMÁTICO RESTRITO CONSULTOR - Economia potencial R$ pneus/mês - (auto) - TOTAL mensal, R$. Fórmula: (CPK atual - CPK meta) × km total. Oculto para cliente, só consultor vê após senha 8966.',
+    'diag_consumoAtual': 'Consumo médio atual km/l - MÉDIA por veículo, km/l. Ex: 2,1 km/l. Média da frota.',
+    'diag_consumoMeta': 'Consumo médio meta km/l - MÉDIA por veículo, meta. Ex: 2,6 km/l.',
+    'diag_precoDiesel': 'Preço diesel R$/l - MÉDIA, R$ por litro, ex: R$ 6,20/l. Preço médio pago.',
+    'diag_varConsumo': 'Variação motoristas % - TOTAL, percentual de variação de consumo entre motoristas. Ex: 30%. Indica dispersão.',
+    'diag_litrosMes': 'Litros/mês (média) - TOTAL mensal, litros, com formatação milhar ponto. Ex: 15.000 litros/mês total da frota. TOTAL mensal, não por veículo. Formatação 15.000 com ponto.',
+    'diag_gastoCombMensal': 'Gasto médio mensal total R$ - TOTAL mensal, R$ total gasto com combustível toda frota por mês. Ex: R$ 180.000/mês.',
+    'diag_melhorConsumo': 'Melhor consumo km/l - MÉDIA do melhor veículo/motorista, km/l. Ex: 2,8 km/l.',
+    'diag_piorConsumo': 'Pior consumo km/l - MÉDIA do pior veículo/motorista, km/l. Ex: 1,8 km/l.',
+    'diag_economiaCombCalc': 'CÁLCULO AUTOMÁTICO RESTRITO - Economia potencial R$ combustível/mês - (auto) - TOTAL mensal R$. Fórmula: (km/consumoAtual - km/consumoMeta) × preço diesel. Restrito consultor.',
+    'diag_litrosEconomiaCalc': 'CÁLCULO AUTOMÁTICO RESTRITO - Litros economia/mês - (auto) - TOTAL mensal litros economizados se atingir meta. Restrito.',
+    'diag_percCorretiva': '% corretiva (média) - TOTAL, percentual de manutenções que são corretivas vs preventivas. Ex: 60% corretiva. Mensal médio.',
+    'diag_custoManut': 'Custo médio manut R$/km atual - MÉDIA por km, R$/km atual gasto com manutenção. Ex: R$ 0,35/km. Média por km.',
+    'diag_custoManutMeta': 'Custo médio manut meta R$/km - MÉDIA por km, meta. Ex: R$ 0,22/km.',
+    'diag_gastoTotalManut': 'Gasto mensal médio total R$ - TOTAL mensal, R$ total gasto com manutenção toda frota por mês. Ex: R$ 50.000/mês.',
+    'diag_gastoPrev': 'Preventiva R$ - TOTAL mensal, R$ gasto com preventiva por mês toda frota. Ex: R$ 20.000/mês.',
+    'diag_gastoCorr': 'Corretiva R$ - TOTAL mensal, R$ gasto com corretiva por mês toda frota. Ex: R$ 30.000/mês. Esclarecido: TOTAL mensal, não por veículo.',
+    'diag_gastoPecasAno': 'Peças ano R$ - TOTAL anual, R$ total gasto com peças por ano toda frota. Ex: R$ 300.000/ano. TOTAL anual.',
+    'diag_gastoMaoObraAno': 'Mão obra ano R$ - TOTAL anual, R$ total gasto com mão de obra por ano toda frota. Ex: R$ 200.000/ano.',
+    'diag_custoManutVeiculoAno': 'Custo médio veículo/ano R$ - MÉDIA por veículo, anual. Ex: R$ 25.000 por veículo por ano. MÉDIA por veículo, anual.',
+    'diag_quebras12m': 'Quebras 12m - TOTAL da frota, número total de quebras nos últimos 12 meses toda frota. Ex: 24 quebras/ano. TOTAL anual.',
+    'diag_custoMedioQuebras': 'Custo médio quebras R$ - MÉDIA por quebra, R$ por quebra. Ex: R$ 3.500 por quebra. MÉDIA por evento.',
+    'diag_percPrevPrazo': '% preventivas prazo - TOTAL, percentual de preventivas feitas dentro do prazo. Ex: 70%. Mensal. Significado: % de preventivas realizadas no prazo programado. Quanto maior melhor, indica disciplina.',
+    'diag_histIndividual': 'Histórico individual? - TOTAL por empresa, Sim/Não, se mantém histórico por veículo.',
+    'diag_economiaManutCalc': 'CÁLCULO AUTOMÁTICO RESTRITO - Economia potencial R$ manutenção/mês - (auto) - TOTAL mensal R$. Restrito.',
+    'diag_frotaParadaMirror': 'CÁLCULO AUTOMÁTICO - % frota parada espelho - (auto) - TOTAL, espelho do % frota parada quebra do Bloco 2. Só para referência visual.',
+    'diag_qtdMotoristas': 'Qtd motoristas - TOTAL da frota, número total de motoristas. Ex: 50 motoristas. Total atual.',
+    'diag_turnover': 'Turnover % ano - TOTAL, percentual anual de turnover de motoristas. Ex: 30% ao ano. Anual.',
+    'diag_multasMes': 'Multas/motorista/mês - MÉDIA por motorista, mensal. Ex: 0,5 multas por motorista por mês. Média.',
+    'diag_custoMulta': 'Custo médio multa R$ - MÉDIA por multa, R$ por multa. Ex: R$ 250 por multa.',
+    'diag_custoTotalMotorista': 'Custo total motorista R$ - MÉDIA por motorista, mensal, R$ total (salário+encargos) por motorista por mês. Ex: R$ 4.500/motorista/mês. MÉDIA por motorista, mensal.',
+    'diag_horasExtrasQtd': 'Horas extras/mês - MÉDIA por motorista, mensal, horas extras por motorista por mês. Ex: 20h/mês por motorista.',
+    'diag_valorHorasExtras': 'Valor médio horas extras R$ - MÉDIA por hora, R$ por hora extra. Ex: R$ 25/hora. Renomeado V111 para Valor médio horas extras R$. MÉDIA por hora.',
+    'diag_absenteismo': 'Absenteísmo % - TOTAL, percentual de absenteísmo de motoristas. Ex: 5%. Mensal.',
+    'diag_veicSemMotorista': 'Veículos sem motorista - TOTAL da frota, número de veículos sem motorista. Ex: 3 veículos. Total atual.',
+    'diag_economiaMultasCalc': 'CÁLCULO AUTOMÁTICO RESTRITO - Economia potencial R$ multas/mês - (auto) - TOTAL mensal R$. Restrito.'
+  };
+
+  // Sobrescreve dicas antigas
+  window.dicasV112 = dicasV112;
+
+  function atualizarDicasV112(){
+    document.querySelectorAll('#tab-diagnostico label').forEach(function(label){
+      var input=label.parentElement.querySelector('input, select, textarea');
+      var forId=input && input.id ? input.id : '';
+      var dica=dicasV112[forId];
+      if(!dica) return;
+      var icon=label.querySelector('.info-icon');
+      if(icon){
+        icon.title=dica;
+        // Atualiza onclick para mostrar dica nova
+        icon.onclick=function(e){
+          e.preventDefault(); e.stopPropagation();
+          var ex=document.getElementById('modalInfoCampo'); if(ex) ex.remove();
+          var modal=document.createElement('div');
+          modal.id='modalInfoCampo';
+          modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px';
+          modal.innerHTML='<div style="background:white;border-radius:16px;padding:20px;max-width:520px;width:100%;border:3px solid #0284c7"><div style="display:flex;justify-content:space-between"><h3 style="font-size:13px;color:#0a1931">ℹ️ '+label.textContent.replace(/ℹ️/g,'').trim()+'</h3><button onclick="document.getElementById(\'modalInfoCampo\').remove()" style="background:#ef4444;color:white;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer">✕</button></div><p style="font-size:12px;margin-top:12px;line-height:1.7;white-space:pre-wrap">'+dica+'</p><div style="margin-top:10px;background:#f0f9ff;padding:10px;border-radius:8px;font-size:10px"><b>Campo:</b> '+forId+'</div><button onclick="document.getElementById(\'modalInfoCampo\').remove()" class="btn btn-navy" style="width:100%;margin-top:12px;height:40px">Entendi</button></div>';
+          document.body.appendChild(modal);
+          modal.onclick=function(ev){ if(ev.target===modal) modal.remove(); };
+        };
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(atualizarDicasV112, 1200);
+  });
+  setInterval(atualizarDicasV112, 3000);
+})();
+
+</script>
+<script>
+
+// V113 - FIX EXEMPLOS NUMÉRICOS NÃO CONSIDERADOS PREENCHIDOS
+(function(){
+  console.log('V113: exemplos não considerados preenchidos');
+
+  // Remove qualquer value padrão que seja exemplo numérico ao carregar, se não foi digitado pelo usuário
+  document.addEventListener('DOMContentLoaded', function(){
+    var exemploIds = ['diag_qtdVeiculos','diag_kmMensal','diag_frotaParada','diag_dispAtual','diag_dispMeta','diag_ociosidade','diag_diasDisponiveis','diag_percKmVazio','diag_idadeFrota','diag_frotaPropria','diag_matFrota','diag_viagensMes','diag_cargaMedia'];
+    exemploIds.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){
+        // Se valor é exatamente um dos exemplos antigos (45, 8000, 8, 82, 92, 18, 26) e não tem dataset de usuário, limpa
+        var exemplosAntigos=['45','8000','8','82','92','18','26'];
+        if(exemplosAntigos.includes(el.value.trim())){
+          // Verifica se foi resgatado do cadastro ou digitado? Se não tem marca de usuário, limpa
+          if(!el.dataset.userTyped){
+            el.value='';
+            el.placeholder='Ex: '+el.placeholder.replace('Ex: ','') || 'Informe';
+          }
+        }
+        // Marca quando usuário digita
+        el.addEventListener('input', function(){ this.dataset.userTyped='1'; });
+      }
+    });
+  });
+
+  // Sobrescreve enviarDiagnostico para garantir que exemplos vazios são tratados como pendentes
+  var originalEnviar = window.enviarDiagnostico;
+  window.enviarDiagnostico = function(){
+    // Primeiro limpa exemplos que ainda são valores padrão antigos
+    var exemplosMap={'diag_qtdVeiculos':'45','diag_kmMensal':'8000','diag_frotaParada':'8','diag_dispAtual':'82','diag_dispMeta':'92','diag_ociosidade':'18','diag_diasDisponiveis':'26','diag_percKmVazio':'18'};
+    Object.keys(exemplosMap).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el && el.value.trim()===exemplosMap[id] && !el.dataset.userTyped){
+        // Se usuário nunca digitou, considera como não preenchido
+        el.value='';
+      }
+    });
+
+    // Chama original se existir, senão usa lógica V111
+    if(originalEnviar && originalEnviar.toString().includes('pendenciasDiag')){
+      // Se for nossa versão melhorada V111, chama com contexto
+      try{
+        // Reimplementa validação correta aqui para garantir
+        var pendDiv=document.getElementById('pendenciasDiag');
+        var listaUl=document.getElementById('listaPendenciasDiag');
+        var msgDiv=document.getElementById('msgDiag');
+        document.querySelectorAll('#tab-diagnostico .field.error, #tab-diagnostico .field-input.error, #tab-diagnostico .field-auto.error').forEach(function(el){ el.classList.remove('error'); el.style.border=''; el.style.background=''; });
+        if(listaUl) listaUl.innerHTML='';
+        if(pendDiv) pendDiv.classList.add('hidden');
+
+        var obrigatorios=[
+          {id:'diag_cnpj', label:'CNPJ DA EMPRESA'},
+          {id:'diag_segmento', label:'Segmento predominante'},
+          {id:'diag_regiao', label:'Região predominante'},
+          {id:'diag_tipoOperacao', label:'Tipo operação predominante'},
+          {id:'diag_qtdVeiculos', label:'Qtd Veículos pesados'},
+          {id:'diag_kmMensal', label:'KM médio/mês/veículo'},
+          {id:'diag_idadeFrota', label:'Idade média frota'},
+          {id:'diag_frotaPropria', label:'% Frota própria - (auto)'},
+          {id:'diag_matFrota', label:'Maturidade gestão'},
+          {id:'diag_frotaParada', label:'% frota parada quebra'},
+          {id:'diag_dispAtual', label:'Disponibilidade atual %'},
+          {id:'diag_dispMeta', label:'Disponibilidade meta %'},
+          {id:'diag_ociosidade', label:'Ociosidade % - (auto)'},
+          {id:'diag_ctrlPressao', label:'Controla pressão?'},
+          {id:'diag_freqCalib', label:'Freq calibragem'},
+          {id:'diag_alinh', label:'Freq alinhamento'},
+          {id:'diag_cpkAtual', label:'CPK médio atual'},
+          {id:'diag_litrosMes', label:'Litros/mês (média)'},
+          {id:'diag_consumoAtual', label:'Consumo médio atual'},
+          {id:'diag_quebras12m', label:'Quebras 12m'},
+          {id:'diag_percPrevPrazo', label:'% preventivas prazo'},
+          {id:'diag_qtdMotoristas', label:'Qtd motoristas'}
+        ];
+
+        var pendentes=[];
+        obrigatorios.forEach(function(c){
+          var el=document.getElementById(c.id);
+          if(!el) return;
+          var val=(el.value||'').toString().trim();
+          // Considera vazio se: vazio, 0, ou apenas placeholder de exemplo sem userTyped
+          if(!val || val==='' || val==='0' || val==='0,0' || val==='0%' || (val==='45' && !el.dataset.userTyped) || (val==='8000' && !el.dataset.userTyped)){
+            // Para campos auto, verifica se cálculo gerou valor
+            if(c.id.includes('frotaPropria') || c.id.includes('ociosidade') || c.id.includes('receitaKm') || c.id.includes('kmTotalCalc') || c.id.includes('kmVazioCalc')){
+              // Se for auto e ainda vazio, tenta calcular antes de considerar pendente
+              if(window.calcFrotaPropriaV112) window.calcFrotaPropriaV112();
+              if(window.calcOciosidadeV112) window.calcOciosidadeV112();
+              if(window.calcKmV112) window.calcKmV112();
+              if(window.calcReceitaKmV112) window.calcReceitaKmV112();
+              val=(el.value||'').toString().trim();
+              if(!val || val==='' || val==='0' || val==='0%' ){
+                // Se ainda vazio após tentativa de cálculo, só é pendente se depende de dados que também estão vazios
+                // Para frotaPropria, precisa qtdVeiculos e qtdProprios
+                // Vamos considerar pendente apenas se os campos base também estão pendentes
+                if(c.id==='diag_frotaPropria'){
+                  var qtdV=document.getElementById('diag_qtdVeiculos')?.value;
+                  var qtdP=document.getElementById('diag_qtdProprios')?.value;
+                  if(!qtdV || !qtdP) pendentes.push(c);
+                } else if(c.id==='diag_ociosidade'){
+                  var disp=document.getElementById('diag_dispAtual')?.value;
+                  if(!disp) pendentes.push(c);
+                } else {
+                  // outros auto não são obrigatórios para cliente, são restritos
+                }
+                return;
+              } else {
+                return; // auto preencheu, não é pendente
+              }
+            }
+            pendentes.push(c);
+            el.classList.add('error');
+            el.style.border='2px solid #dc2626';
+            el.style.background='#fef2f2';
+          }
+        });
+
+        if(pendentes.length>0){
+          if(pendDiv){ pendDiv.classList.remove('hidden'); pendDiv.style.display='block'; }
+          if(listaUl){ listaUl.innerHTML=pendentes.map(function(p){ return '<li style="color:#991b1b">⚠️ '+p.label+' - obrigatório (exemplo não conta como preenchido)</li>'; }).join(''); }
+          var first=document.getElementById(pendentes[0].id);
+          if(first){ first.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ first.focus(); }, 300); }
+          if(msgDiv){ msgDiv.classList.remove('hidden'); msgDiv.innerHTML='<div style="background:#fef2f2;border:2px solid #ef4444;padding:10px;border-radius:8px;color:#dc2626;font-weight:700">⚠️ Existem '+pendentes.length+' campos pendentes. Os exemplos numéricos (Ex: 45) NÃO são considerados preenchidos. Preencha os destacados em vermelho.</div>'; msgDiv.style.display='block'; }
+          return;
+        }
+
+        // Sem pendências - sucesso
+        try{
+          var cnpjNorm=(document.getElementById('diag_cnpj')?.value||'').replace(/\D/g,'');
+          var cadastros=JSON.parse(localStorage.getItem('cadastros_v7')||'[]');
+          var lead=cadastros.find(function(c){ return (c.cnpj||'').replace(/\D/g,'')===cnpjNorm; });
+          if(lead){
+            var diag={};
+            document.querySelectorAll('#tab-diagnostico .field, #tab-diagnostico input, #tab-diagnostico select, #tab-diagnostico textarea').forEach(function(el){ if(el.id && el.id.startsWith('diag_')){ diag[el.id.replace('diag_','')]=el.value; } });
+            lead.diagnostico=diag;
+            lead.diagnosticoEnviado=true;
+            lead.enviadoEm=new Date().toISOString();
+            localStorage.setItem('cadastros_v7', JSON.stringify(cadastros));
+            localStorage.setItem('cadastros', JSON.stringify(cadastros));
+          }
+        }catch(e){ console.error(e); }
+
+        var modalHtml='<div id="modalSucessoDiag" style="position:fixed;inset:0;background:rgba(10,25,49,0.88);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px"><div style="background:white;border-radius:20px;padding:30px;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);border:4px solid #16a34a"><div style="font-size:48px">✅</div><h2 style="color:#0a1931;margin-top:10px">Dados Enviados com Sucesso!</h2><p style="font-size:14px;color:#166534;margin-top:12px;line-height:1.6;font-weight:600">Seus dados foram enviados para análise consultiva.<br><br>Em breve o consultor enviará um <b>parecer técnico com oportunidades de ganho</b> e <b>proposta comercial</b> personalizada para sua frota.</p><div style="margin-top:20px"><button onclick="document.getElementById(\'modalSucessoDiag\').remove()" class="btn btn-green" style="height:44px;padding:0 24px;font-weight:900">OK, ENTENDI</button></div><div style="margin-top:12px;font-size:10px;color:#666">CNPJ: '+(document.getElementById('diag_cnpj')?.value||'')+' | Enviado em: '+new Date().toLocaleString('pt-BR')+'</div></div></div>';
+        var div=document.createElement('div'); div.innerHTML=modalHtml; document.body.appendChild(div.firstChild);
+        if(pendDiv){ pendDiv.classList.add('hidden'); }
+        if(msgDiv){ msgDiv.classList.remove('hidden'); msgDiv.innerHTML='<div style="background:#dcfce7;border:2px solid #16a34a;padding:10px;border-radius:8px;color:#166534;font-weight:700">✅ Diagnóstico enviado! Em breve parecer técnico.</div>'; }
+
+      }catch(err){
+        console.error('Erro enviar V113', err);
+        alert('Erro ao enviar: '+err.message);
+      }
+      return;
+    } else {
+      // fallback chama original
+      originalEnviar();
+    }
+  };
+
+  console.log('V113 enviarDiagnostico sobrescrito - exemplos não contam');
+})();
+
+</script>
+
+
+
+
+
+
+
+
+
+<script>
+// V117 - TODOS AUTO COM DESTAQUE E ZERADO INICIAL
+(function(){
+  console.log('V117 - auto destaque zerado');
+  function toNum(v){
+    if(!v) return 0;
+    let s = String(v).replace(/\./g,'').replace(',','.').replace(/[^0-9\.-]/g,'');
+    let n = parseFloat(s); return isNaN(n)?0:n;
+  }
+
+  const AUTO_FIELDS = [
+    'diag_frotaPropria','diag_kmTotalCalc','diag_kmVazioCalc','diag_ociosidade','diag_frotaParadaMirror',
+    'diag_receitaKm','diag_litrosEconomiaCalc','diag_litrosMes','diag_gastoCombMensal',
+    'diag_economiaPneusCalc','diag_economiaCombCalc','diag_economiaManutCalc','diag_economiaMultasCalc',
+    'diag_gastoTotalManut','diag_gastoPrev','diag_gastoCorr'
+  ];
+
+  function inicializaAutoZeradoV117(){
+    AUTO_FIELDS.forEach(id=>{
+      let el=document.getElementById(id);
+      if(!el) return;
+      el.classList.remove('field-input');
+      // Define classe de destaque
+      if(id.toLowerCase().includes('economia')){
+        el.classList.add('field-economia');
+        el.value='R$ 0,00';
+      } else if(id.toLowerCase().includes('litros') && id.toLowerCase().includes('economia')){
+        el.classList.add('field-economia');
+        el.value='0 L';
+      } else if(el.id.toLowerCase().includes('frota') || el.id.toLowerCase().includes('ociosidade') || el.id.includes('receitaKm') || el.id.includes('percKmVazio')){
+        el.classList.add('field-auto');
+        // Se for % -> 0%
+        if(el.placeholder && el.placeholder.includes('%') || el.id.toLowerCase().includes('frota') || el.id.toLowerCase().includes('ociosidade') || el.id.includes('perc')){
+          el.value='0%';
+        } else if(el.id.includes('kmTotal') || el.id.includes('kmVazio')){
+          el.value='0';
+        } else {
+          el.value='0';
+        }
+      } else {
+        el.classList.add('field-auto');
+        // Valor zerado genérico
+        if(el.id.includes('kmTotal') || el.id.includes('kmVazio') || el.id.includes('litros') || el.id.includes('gasto')){
+          if(el.id.toLowerCase().includes('economia')){
+            el.value='R$ 0,00';
+          } else if(el.id.toLowerCase().includes('litros')){
+            el.value='0 L';
+          } else {
+            el.value='0';
+          }
+        }
+      }
+      el.setAttribute('readonly','readonly');
+    });
+
+    // Garante que TODOS os campos com (auto) no label tenham destaque
+    document.querySelectorAll('label').forEach(lbl=>{
+      if(lbl.textContent.includes('(auto)')){
+        let div = lbl.parentElement;
+        let inp = div.querySelector('input, select');
+        if(inp){
+          inp.classList.add(inp.id.toLowerCase().includes('economia') ? 'field-economia' : 'field-auto');
+          if(!inp.value || inp.value.trim()===''){
+            if(inp.id.toLowerCase().includes('economia')){
+              inp.value = inp.id.toLowerCase().includes('litros') ? '0 L' : 'R$ 0,00';
+            } else if(lbl.textContent.includes('%')){
+              inp.value='0%';
+            } else {
+              inp.value='0';
+            }
+          }
+          inp.setAttribute('readonly','readonly');
+        }
+      }
+    });
+
+    // Específico Litros economia/mês (auto) - destaque garantido
+    let litrosEcon = document.getElementById('diag_litrosEconomiaCalc');
+    if(litrosEcon){
+      litrosEcon.classList.remove('field-input');
+      litrosEcon.classList.add('field-economia');
+      litrosEcon.value='0 L';
+      litrosEcon.setAttribute('readonly','readonly');
+      litrosEcon.style.background='#dbeafe';
+      litrosEcon.style.border='1.5px solid #1e40af';
+      litrosEcon.style.fontWeight='900';
+    }
+  }
+
+  function calcTodosAutoV117(){
+    let qtdVeic = toNum(document.getElementById('diag_qtdVeiculos')?.value);
+    let kmMensal = toNum(document.getElementById('diag_kmMensal')?.value);
+    let dispAtual = toNum(document.getElementById('diag_dispAtual')?.value);
+    let proprios = toNum(document.getElementById('diag_qtdProprios')?.value);
+    let consumoAtual = toNum(document.getElementById('diag_consumoAtual')?.value);
+    let consumoMeta = toNum(document.getElementById('diag_consumoMeta')?.value);
+    let precoDiesel = toNum(document.getElementById('diag_precoDiesel')?.value);
+    let cpkAtual = toNum(document.getElementById('diag_cpkAtual')?.value);
+    let cpkMeta = toNum(document.getElementById('diag_cpkMeta')?.value);
+
+    // Km total frota/mês (auto) - só altera se base preenchida, senão fica 0
+    let kmTotalEl=document.getElementById('diag_kmTotalCalc');
+    if(kmTotalEl){
+      if(qtdVeic>0 && kmMensal>0){
+        let kmTotal = qtdVeic * kmMensal;
+        kmTotalEl.value = kmTotal.toLocaleString('pt-BR');
+      } else {
+        kmTotalEl.value='0';
+      }
+    }
+
+    // % Frota própria
+    let frotaPropEl=document.getElementById('diag_frotaPropria');
+    if(frotaPropEl){
+      if(qtdVeic>0 && toNum(document.getElementById('diag_qtdProprios')?.value) >=0 && document.getElementById('diag_qtdVeiculos')?.dataset.userTyped){
+        let perc=(proprios/qtdVeic)*100; if(perc>100) perc=100;
+        frotaPropEl.value=perc.toFixed(1).replace('.',',')+'%';
+      } else {
+        frotaPropEl.value='0%';
+      }
+    }
+
+    // Ociosidade e espelho
+    let ociosEl=document.getElementById('diag_ociosidade');
+    let espEl=document.getElementById('diag_frotaParadaMirror');
+    if(dispAtual>0){
+      let ocios=100-dispAtual;
+      if(ociosEl) ociosEl.value=ocios.toFixed(1).replace('.',',')+'%';
+      if(espEl) espEl.value=ocios.toFixed(1).replace('.',',')+'%';
+    } else {
+      if(ociosEl) ociosEl.value='0%';
+      if(espEl) espEl.value='0%';
+    }
+
+    // Economia Combustível e Litros economia
+    let econCombEl=document.getElementById('diag_economiaCombCalc');
+    let litrosEconEl=document.getElementById('diag_litrosEconomiaCalc');
+    if(econCombEl || litrosEconEl){
+      let kmTotal = qtdVeic * kmMensal;
+      if(consumoAtual>0 && consumoMeta>0 && precoDiesel>0 && kmTotal>0 && consumoMeta>consumoAtual){
+        let litrosAtual = kmTotal / consumoAtual;
+        let litrosMeta = kmTotal / consumoMeta;
+        let economiaLitros = litrosAtual - litrosMeta;
+        let economiaReais = economiaLitros * precoDiesel;
+        if(econCombEl) econCombEl.value = 'R$ ' + economiaReais.toLocaleString('pt-BR',{minimumFractionDigits:2});
+        if(litrosEconEl) litrosEconEl.value = economiaLitros.toLocaleString('pt-BR',{minimumFractionDigits:0}) + ' L';
+      } else {
+        if(econCombEl) econCombEl.value='R$ 0,00';
+        if(litrosEconEl) litrosEconEl.value='0 L';
+      }
+    }
+
+    // Outras economias - zerado se sem base
+    let econPneusEl=document.getElementById('diag_economiaPneusCalc');
+    if(econPneusEl){
+      if(cpkAtual>0 && cpkMeta>0 && qtdVeic>0 && kmMensal>0 && cpkMeta < cpkAtual){
+        let kmTotal = qtdVeic * kmMensal;
+        let econ = (cpkAtual - cpkMeta) * kmTotal;
+        econPneusEl.value='R$ ' + econ.toLocaleString('pt-BR',{minimumFractionDigits:2});
+      } else {
+        econPneusEl.value='R$ 0,00';
+      }
+    }
+    // Manutenção e Multas mantém zero se sem base (já tratado em V116)
+    ['diag_economiaManutCalc','diag_economiaMultasCalc'].forEach(id=>{
+      let el=document.getElementById(id);
+      if(el && (!el.value || el.value==='')) el.value='R$ 0,00';
+    });
+  }
+
+  let debounceV117;
+  function bindV117(){
+    ['diag_qtdVeiculos','diag_qtdProprios','diag_qtdTerceiros','diag_kmMensal','diag_dispAtual','diag_consumoAtual','diag_consumoMeta','diag_precoDiesel','diag_cpkAtual','diag_cpkMeta'].forEach(id=>{
+      let el=document.getElementById(id);
+      if(!el) return;
+      el.addEventListener('input', function(){
+        this.dataset.userTyped='true';
+        clearTimeout(debounceV117);
+        debounceV117=setTimeout(calcTodosAutoV117,400);
+      });
+    });
+  }
+
+  // Inicializa
+  inicializaAutoZeradoV117();
+  bindV117();
+  console.log('V117 - todos (auto) com destaque e zerado inicial');
+
+})();
+</script>
+
+
+
+<script>
+(function(){
+  const KEY='SHEETS_URL_V118_3';
+  function getUrl(){
+    let el=document.getElementById('inputUrlV3');
+    let v=el?el.value.trim():'';
+    if(v && !v.startsWith('http') && v.includes('/exec')){
+      v='https://script.google.com/macros/s/'+v.replace(/^\//,'');
+      if(el) el.value=v;
+    }
+    if(!v){
+      let el2=document.getElementById('inputWebAppUrl');
+      if(el2 && el2.value) v=el2.value.trim();
+    }
+    if(!v) v=localStorage.getItem(KEY)||localStorage.getItem('SHEETS_WEBAPP_URL')||localStorage.getItem('inputWebAppUrl')||'';
+    return v;
+  }
+  function updateStatus(){
+    let saved=localStorage.getItem(KEY)||localStorage.getItem('SHEETS_WEBAPP_URL')||'';
+    let statusEl=document.getElementById('urlStatus');
+    if(statusEl){
+      if(saved) statusEl.innerHTML='<span style=color:#22c55e>✅ Salva: '+saved.substring(0,80)+'...</span>';
+      else statusEl.innerHTML='<span style=color:#ef4444>❌ NENHUMA - cole abaixo a URL completa</span>';
+    }
+    let inputV3=document.getElementById('inputUrlV3');
+    let inputOld=document.getElementById('inputWebAppUrl');
+    if(inputV3 && saved && !inputV3.value) inputV3.value=saved;
+    if(inputOld && saved) inputOld.value=saved;
+  }
+  function salvar(){
+    let url=getUrl();
+    if(!url || url.length<30){alert('URL curta! Voce colou: '+(url||'VAZIO')+'\nCole completa https://.../exec');return;}
+    localStorage.setItem(KEY,url);
+    localStorage.setItem('SHEETS_WEBAPP_URL',url);
+    localStorage.setItem('inputWebAppUrl',url);
+    localStorage.setItem('webapp_url_v118',url);
+    let inputOld=document.getElementById('inputWebAppUrl');
+    if(inputOld) inputOld.value=url;
+    let statusEl=document.getElementById('urlStatus');
+    if(statusEl) statusEl.innerHTML='<span style=color:#22c55e>✅ Salva: '+url.substring(0,60)+'...</span>';
+    let msgEl=document.getElementById('msgConfig');
+    if(msgEl){ msgEl.textContent='✅ URL salva com sucesso! Agora clique Carregar para testar.'; msgEl.style.color='#16a34a'; }
+    alert('URL salva! Agora clique Carregar');
+  }
+  async function carregar(){
+    let url=getUrl();
+    if(!url || url.length<30){alert('Cole URL completa e clique Salvar primeiro! Atual: '+(url||'VAZIA'));return;}
+    try{
+      let btn=document.getElementById('btnCarregar');
+      if(btn) btn.textContent='Carregando...';
+      let r=await fetch(url+'?action=read&t='+Date.now());
+      let j=await r.json();
+      let c=0;
+      Object.keys(j).forEach(id=>{
+        let el=document.getElementById(id);
+        if(el){
+          el.value=j[id];
+          el.dataset.userTyped='true';
+          el.dispatchEvent(new Event('input'));
+          el.dispatchEvent(new Event('change'));
+          c++;
+        }
+      });
+      alert('Carregado '+c+' campos de '+Object.keys(j).length+' do Sheets');
+      if(btn) btn.textContent='📥 Carregar do Sheets';
+    }catch(e){
+      alert('Erro ao carregar: '+e.message+'\nURL: '+url);
+      let btn=document.getElementById('btnCarregar');
+      if(btn) btn.textContent='📥 Carregar do Sheets';
+    }
+  }
+  async function enviar(){
+    let url=getUrl();
+    if(!url){alert('Configure URL na aba Config primeiro');return;}
+    let dados={};
+    document.querySelectorAll('[id^="diag_"]').forEach(el=>{
+      let v=(el.value||'').trim();
+      if(v && !['0','0%','R$ 0,00','0 L','0 L/mês'].includes(v)) dados[el.id]=v;
+    });
+    if(Object.keys(dados).length==0){alert('Nada para enviar - preencha diagnóstico primeiro');return;}
+    try{
+      let btn=document.getElementById('btnEnviar');
+      if(btn) btn.textContent='Enviando...';
+      let r=await fetch(url,{method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'write', data:dados})});
+      let txt=await r.text();
+      alert('Enviado! Resposta Sheets: '+txt.substring(0,200));
+      if(btn) btn.textContent='📤 Enviar para Sheets';
+    }catch(e){
+      try{
+        await fetch(url,{method:'POST', mode:'no-cors', body:JSON.stringify({action:'write', data:dados})});
+        alert('Enviado (no-cors) - verifique planilha');
+      }catch(e2){alert('Erro ao enviar: '+e.message);}
+      let btn=document.getElementById('btnEnviar');
+      if(btn) btn.textContent='📤 Enviar para Sheets';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    updateStatus();
+    let btnS=document.getElementById('btnSalvar');
+    let btnC=document.getElementById('btnCarregar');
+    let btnE=document.getElementById('btnEnviar');
+    if(btnS) btnS.onclick=salvar;
+    if(btnC) btnC.onclick=carregar;
+    if(btnE) btnE.onclick=enviar;
+    window.salvarUrl=salvar;
+  });
+  setTimeout(updateStatus,1000);
+})();
+</script>
+
+
+<script>
+const dicasDetalhadasV118_3 = {
+  "diag_cnpj": "🔑 CHAVE DE VÍNCULO - TOTAL e ÚNICO - 14 DÍGITOS - CNPJ completo (00.000.000/0000-00). CHAVE que resgata cadastro público. Busca automática ao digitar 14 dígitos. Ex: 12.345.678/0001-90. Obrigatório. MENSAL/ANUAL: não se aplica.",
+  "diag_nomeEmpresa": "📋 BLOCO 1 CADASTRO - TOTAL - DADO RESGATADO somente conferência. Razão social resgatada via CNPJ.",
+  "diag_responsavel": "👤 BLOCO 1 TOTAL - Responsável resgatado.",
+  "diag_telefone": "📱 BLOCO 1 TOTAL - Celular com DDD resgatado.",
+  "diag_email": "📧 BLOCO 1 TOTAL - E-mail corporativo resgatado.",
+  "diag_cnpjBase": "🆔 BLOCO 1 TOTAL - CNPJ base com máscara resgatado.",
+  "diag_cargo": "💼 BLOCO 1 TOTAL - Cargo responsável resgatado.",
+  "diag_outrosDores": "🩹 BLOCO 1 TOTAL - Outras dores texto livre.",
+  "diag_dores": "😣 BLOCO 1 TOTAL - Dores principais ordenadas prioridade.",
+  "diag_expectativa": "🎯 BLOCO 1 TOTAL - Expectativa principal.",
+  "diag_expectativaCustom": "📝 BLOCO 1 TOTAL - Detalhe expectativa Outras.",
+  "diag_segmento": "🚛 BLOCO 2 OPERAÇÃO - TOTAL/MÉDIA POR FROTA - Característica fixa. Segmento predominante >50% faturamento. Define perfil desgaste. TOTAL: característica da frota toda.",
+  "diag_regiao": "🗺️ BLOCO 2 TOTAL - Região predominante onde frota roda.",
+  "diag_tipoOperacao": "🛣️ BLOCO 2 MÉDIA POR VIAGEM - Longa >500km, Média 200-500km, Urbana <200km, Mista.",
+  "diag_qtdVeiculos": "🔢 BLOCO 2 TOTAL da frota - QUANTIDADE TOTAL - MENSAL foto atual. Qtd TOTAL veículos pesados. Ex: 45. Base km total. TOTAL = Próprios+Agregados+Terceiros. Obrigatório.",
+  "diag_kmMensal": "📏 BLOCO 2 MÉDIA por veículo por MÊS - MENSAL - km/mês/veículo. Ex: 8.000 km/mês/veículo. MÉDIA últimos 3 meses. Fórmula: soma km todos ÷ qtd veículos.",
+  "diag_idadeFrota": "⏳ BLOCO 2 MÉDIA em ANOS - MÉDIA: Idade média frota anos. Ex: 5,5 anos.",
+  "diag_frotaPropria": "🔵 BLOCO 2 TOTAL em % - AUTO - CÁLCULO: (Qtd próprios ÷ Qtd total)×100. Ex: 30/45=66,7%. Azul auto. Inicial 0% até preencher qtd veículos e próprios. TOTAL percentual.",
+  "diag_matFrota": "📊 BLOCO 2 MÉDIA escala 1 a 5 - Maturidade gestão.",
+  "diag_frotaParada": "🛑 BLOCO 2 MÉDIA MENSAL em % - MENSAL: % frota parada por quebra. Ex: 8%.",
+  "diag_dispAtual": "✅ BLOCO 2 MÉDIA MENSAL em % - MENSAL: Disponibilidade atual %. Ex: 82%. Fórmula: 100% - % frota parada.",
+  "diag_dispMeta": "🎯 BLOCO 2 MÉDIA MENSAL em % - META MENSAL: Disponibilidade desejada. Ex: 92%.",
+  "diag_ociosidade": "🔵 BLOCO 2 MÉDIA MENSAL em % - AUTO - MENSAL: AUTO: 100% - Disponibilidade atual. Ex: 82% disp = 18% ociosidade. Inicial 0% até preencher disponibilidade.",
+  "diag_diasDisponiveis": "📅 BLOCO 2 TOTAL por MÊS - MENSAL: Dias por mês frota disponível. Ex: 26 dias.",
+  "diag_valorMedioVeiculo": "💰 BLOCO 2 MÉDIA por veículo em R$ - VALOR ATUAL: Valor médio conjunto cavalo+carreta. Ex: R$350.000.",
+  "diag_composicaoFrota": "🧩 BLOCO 2 TOTAL detalhado - TEXTO LIVRE: Composição detalhada.",
+  "diag_qtdProprios": "🏠 BLOCO 2 TOTAL - QUANTIDADE TOTAL - MENSAL: Qtd veículos PRÓPRIOS. Ex: 30.",
+  "diag_qtdAgregados": "🤝 BLOCO 2 TOTAL - QUANTIDADE TOTAL: Qtd AGREGADOS.",
+  "diag_qtdTerceiros": "🚚 BLOCO 2 TOTAL - NOVO V118.3 - QUANTIDADE TOTAL: Qtd TERCEIROS/LOCADOS. Regra: TOTAL = Próprios+Agregados+Terceiros.",
+  "diag_receitaMensal": "💵 BLOCO 2 TOTAL MENSAL em R$ - MENSAL: Receita bruta mensal total. Ex: R$1.200.000/mês. TOTAL empresa.",
+  "diag_receitaKm": "🔵 BLOCO 2 MÉDIA por km em R$/km - AUTO - MENSAL: AUTO: Receita mensal ÷ Km total. Ex: R$1.200.000 ÷ 360.000km = R$3,33/km. Inicial R$ 0,00 até preencher receita e km.",
+  "diag_percKmVazio": "↩️ BLOCO 2 MÉDIA MENSAL em % - MENSAL: % km vazio. Ex: 18%.",
+  "diag_viagensMes": "🔄 BLOCO 2 TOTAL MENSAL - QUANTIDADE: Qtd TOTAL viagens no mês. Ex: 180.",
+  "diag_cargaMedia": "⚖️ BLOCO 2 MÉDIA por viagem em TONELADAS - MÉDIA: Peso médio por viagem. Ex: 25 ton.",
+  "diag_kmTotalCalc": "🔵 BLOCO 2 TOTAL MENSAL em km - AUTO - MENSAL: AUTO: Qtd veículos × Km médio. Ex: 45×8.000=360.000 km/mês. Inicial 0 até preencher qtd e km médio.",
+  "diag_kmVazioCalc": "🔵 BLOCO 2 TOTAL MENSAL em km - AUTO - MENSAL: AUTO: Km total × % vazio. Inicial 0.",
+  "diag_ctrlPressao": "🛞 BLOCO 3 PNEUS - MÉDIA POR FROTA - MENSAL: Frequência controle pressão. Sim diário (ideal), Sim semanal, Não controla, Outro(a).",
+  "diag_freqCalib": "🎈 BLOCO 3 MÉDIA - MENSAL: Frequência calibragem efetiva.",
+  "diag_alinh": "📐 BLOCO 3 MÉDIA por km - INTERVALO: Frequência alinhamento/geometria. A cada 10k km (ideal), 20k km, Só quando precisa.",
+  "diag_cpkAtual": "💸 BLOCO 3 MÉDIA em R$/km - ATUAL - MENSAL: Custo por km pneus atual. Ex: 0,085 R$/km. Benchmark 0,06-0,09.",
+  "diag_cpkMeta": "🎯 BLOCO 3 MÉDIA em R$/km - META - MENSAL: CPK desejado. Ex: 0,055 R$/km.",
+  "diag_vidaUtil": "⏱️ BLOCO 3 MÉDIA em km por pneu - VIDA ÚTIL: Vida útil média pneu novo. Ex: 80.000 km.",
+  "diag_descarte": "🗑️ BLOCO 3 MÉDIA em % - TAXA: % descarte.",
+  "diag_custoPneus": "💰 BLOCO 3 TOTAL MENSAL em R$ - MENSAL: Custo mensal TOTAL pneus. Ex: R$45.000/mês.",
+  "diag_marcaPneu": "🏷️ BLOCO 3 TOTAL/MARCA predominante.",
+  "diag_precoPneu": "💵 BLOCO 3 MÉDIA por unidade em R$ - UNITÁRIO: Preço médio por pneu novo. Ex: R$2.800.",
+  "diag_custoJogo": "🎲 BLOCO 3 MÉDIA por veículo em R$ - TOTAL por veículo: Custo jogo completo por veículo.",
+  "diag_qtdRecap": "♻️ BLOCO 3 MÉDIA por pneu - QUANTIDADE: Qtd média recapagens por pneu.",
+  "diag_custoRecap": "💰 BLOCO 3 MÉDIA por recapagem em R$ - UNITÁRIO.",
+  "diag_kmPosRecap": "📏 BLOCO 3 MÉDIA em km - VIDA pós recapagem.",
+  "diag_economiaPneusCalc": "💰 ECONOMIA POTENCIAL - TOTAL MENSAL em R$ - AUTO - MENSAL: Economia potencial pneus/mês. CÁLCULO: (CPK atual - CPK meta) × km total. Ex: (0,085-0,055)×360.000 = R$10.800/mês. Valor inicial R$ 0,00 e só altera quando preencher CPK atual, CPK meta, Qtd veículos e Km médio.",
+  "diag_consumoAtual": "⛽ BLOCO 4 COMBUSTÍVEL - MÉDIA da frota em km/l - ATUAL - MENSAL: Consumo médio atual. Ex: 2,1 km/l.",
+  "diag_consumoMeta": "🎯 BLOCO 4 MÉDIA em km/l - META - MENSAL: Consumo desejado. Ex: 2,6 km/l.",
+  "diag_precoDiesel": "💵 BLOCO 4 MÉDIA em R$/litro - PREÇO ATUAL - MENSAL: Preço médio diesel S10. Ex: R$6,20/litro.",
+  "diag_ctrlComb": "📊 BLOCO 4 MÉDIA/TOTAL - CONTROLE: Como controla consumo? Sim por motorista, Sim por veículo, Não controla.",
+  "diag_varConsumo": "📈 BLOCO 4 MÉDIA em % - VARIAÇÃO - MENSAL: Diferença melhor e pior motorista. Ex: 30%.",
+  "diag_telemetria": "📡 BLOCO 4 TOTAL em % - COBERTURA: Tem telemetria? Sim 100%, Sim parcial, Não tem.",
+  "diag_litrosMes": "🛢️ BLOCO 4 TOTAL MENSAL em litros - MENSAL: Litros totais por mês frota toda.",
+  "diag_gastoCombMensal": "💰 BLOCO 4 TOTAL MENSAL em R$ - MENSAL: Gasto total mensal diesel.",
+  "diag_melhorConsumo": "🏆 BLOCO 4 MÉDIA do MELHOR em km/l - MENSAL: Melhor consumo registrado.",
+  "diag_piorConsumo": "🐢 BLOCO 4 MÉDIA do PIOR em km/l - MENSAL: Pior consumo registrado.",
+  "diag_ctrlOdometro": "🔢 BLOCO 4 TOTAL - CONTROLE ANTI-FRAUDE: Controla odômetro vs abastecimento?",
+  "diag_politicaPostos": "⛽ BLOCO 4 TOTAL - POLÍTICA: Tem postos homologados?",
+  "diag_economiaCombCalc": "💰 ECONOMIA POTENCIAL - TOTAL MENSAL em R$ - AUTO - MENSAL: Economia potencial combustível/mês. CÁLCULO: (km total ÷ consumo atual - km total ÷ consumo meta) × preço diesel. Valor inicial R$ 0,00 e só altera quando preencher consumo atual, meta, qtd veículos, km médio e preço diesel.",
+  "diag_litrosEconomiaCalc": "🔵 ECONOMIA POTENCIAL - TOTAL MENSAL em litros - AUTO - MENSAL: Litros economia/mês. CÁLCULO: litros atual - litros meta. Inicial 0 L.",
+  "diag_sistema": "💻 BLOCO 5 MANUTENÇÃO - TOTAL - SISTEMA: Tem sistema gestão manutenção?",
+  "diag_percCorretiva": "🔧 BLOCO 5 MÉDIA MENSAL em % - MENSAL: % manutenção CORRETIVA.",
+  "diag_custoManut": "💸 BLOCO 5 MÉDIA em R$/km - ATUAL - MENSAL: Custo médio por km manutenção. Ex: 0,35 R$/km.",
+  "diag_custoManutMeta": "🎯 BLOCO 5 MÉDIA em R$/km - META - MENSAL: Custo desejado. Ex: 0,22 R$/km.",
+  "diag_gastoTotalManut": "💰 BLOCO 5 TOTAL MENSAL em R$ - MENSAL: Gasto mensal TOTAL manutenção.",
+  "diag_gastoPrev": "🛡️ BLOCO 5 TOTAL MENSAL em R$ - MENSAL - PREVENTIVA.",
+  "diag_gastoCorr": "🚨 BLOCO 5 TOTAL MENSAL em R$ - MENSAL - CORRETIVA.",
+  "diag_gastoPecasAno": "🔩 BLOCO 5 TOTAL ANUAL em R$ - ANUAL: Gasto TOTAL anual PEÇAS.",
+  "diag_gastoMaoObraAno": "👨‍🔧 BLOCO 5 TOTAL ANUAL em R$ - ANUAL: Gasto TOTAL anual MÃO DE OBRA.",
+  "diag_custoManutVeiculoAno": "🚛 BLOCO 5 MÉDIA ANUAL por veículo em R$ - ANUAL.",
+  "diag_quebras12m": "💥 BLOCO 5 TOTAL em 12 MESES - QUANTIDADE - ANUAL: Qtd TOTAL quebras últimos 12 meses.",
+  "diag_custoMedioQuebras": "💵 BLOCO 5 MÉDIA por quebra em R$ - UNITÁRIO.",
+  "diag_percPrevPrazo": "⏰ BLOCO 5 MÉDIA em % - PRAZO - MENSAL: % preventivas no prazo.",
+  "diag_histIndividual": "📒 BLOCO 5 TOTAL - CONTROLE POR PLACA: Tem histórico individual por placa?",
+  "diag_frotaParadaMirror": "🔵 BLOCO 5 MÉDIA em % - ESPELHO AUTO - MENSAL: AUTO que espelha % frota parada Bloco 2. Inicial 0%.",
+  "diag_economiaManutCalc": "💰 ECONOMIA POTENCIAL - TOTAL MENSAL em R$ - AUTO - MENSAL: Economia potencial manutenção/mês. CÁLCULO: (custo atual - custo meta) × km total. Valor inicial R$ 0,00 e só altera quando preencher custo atual, meta, qtd e km.",
+  "diag_qtdMotoristas": "👨‍✈️ BLOCO 6 MOTORISTAS - TOTAL - QUANTIDADE TOTAL: Qtd TOTAL motoristas.",
+  "diag_turnover": "🔄 BLOCO 6 MÉDIA ANUAL em % - ANUAL: Turnover anual motoristas.",
+  "diag_multasMes": "🚦 BLOCO 6 MÉDIA por motorista por MÊS - MENSAL.",
+  "diag_custoMulta": "💸 BLOCO 6 MÉDIA por multa em R$ - UNITÁRIO.",
+  "diag_indicadores": "📊 BLOCO 6 TOTAL - GESTÃO: Tem indicadores desempenho motoristas?",
+  "diag_custoTotalMotorista": "💰 BLOCO 6 MÉDIA MENSAL por motorista em R$ - MENSAL - CUSTO COMPLETO.",
+  "diag_horasExtrasQtd": "⏱️ BLOCO 6 TOTAL MENSAL em horas - MENSAL.",
+  "diag_valorHorasExtras": "💵 BLOCO 6 TOTAL MENSAL em R$ - MENSAL.",
+  "diag_absenteismo": "🤒 BLOCO 6 MÉDIA MENSAL em % - MENSAL.",
+  "diag_veicSemMotorista": "🅿️ BLOCO 6 TOTAL - QUANTIDADE ATUAL.",
+  "diag_avaliacaoDesemp": "⭐ BLOCO 6 TOTAL - GESTÃO.",
+  "diag_treinEco": "🎓 BLOCO 6 TOTAL - TREINAMENTO.",
+  "diag_economiaMultasCalc": "💰 ECONOMIA POTENCIAL - TOTAL MENSAL em R$ - AUTO - MENSAL: Economia potencial multas/mês. CÁLCULO: (multas/mês × qtd motoristas × custo multa) × 60%. Valor inicial R$ 0,00 e só altera quando preencher multas, qtd motoristas e custo multa.",
+  "diag_final1": "🔴 BLOCO 7 TEXTO LIVRE - QUALITATIVO: Principal preocupação diretoria?",
+  "diag_final2": "🔴 PERGUNTA FINAL 2 - TEXTO LIVRE - META FINANCEIRA 12 MESES - ANUAL.",
+  "diag_final3": "🔴 PERGUNTA FINAL 3 - TEXTO LIVRE - QUALITATIVO: Problemas recorrentes NÃO quantificados?",
+  "diag_final4": "🔴 PERGUNTA FINAL 4 - TEXTO LIVRE - HISTÓRICO 24 MESES - ANUAL.",
+  "diag_final5": "🔴 PERGUNTA FINAL 5 - TEXTO LIVRE - RESTRIÇÕES."
+};
+(function(){
+  function addIconsDetalhados(){
+    document.querySelectorAll('#tab-diagnostico label').forEach(function(l){
+      if(l.querySelector('.info-icon-detalhado')) return;
+      var parent = l.parentElement;
+      var inp = parent.querySelector('input, select, textarea');
+      if(!inp){
+        var next = parent.nextElementSibling;
+        if(next) inp = next.querySelector('input, select, textarea');
+      }
+      var id = inp?.id || '';
+      if(!id){
+        var container = l.closest('div');
+        if(container){ var f = container.querySelector('input[id^="diag_"], select[id^="diag_"], textarea[id^="diag_"]'); if(f) id = f.id; }
+      }
+      var dica = dicasDetalhadasV118_3[id];
+      if(!dica) return;
+      var ic = document.createElement('span');
+      ic.className = 'info-icon-detalhado';
+      ic.textContent = 'ℹ️';
+      ic.title = dica;
+      ic.style.cssText='cursor:pointer;margin-left:6px;font-size:12px;background:#e0f2fe;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #0284c7;';
+      ic.onclick = function(e){ e.preventDefault(); alert(dica); };
+      l.appendChild(ic);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    addIconsDetalhados();
+    setTimeout(addIconsDetalhados, 800);
+    setTimeout(addIconsDetalhados, 2000);
+    setTimeout(addIconsDetalhados, 4000);
+  });
+  setInterval(addIconsDetalhados, 3000);
+})();
+</script>
+
+
+<script>
+// V118.3 - Economia potencial inicial zero e só altera quando campos influenciadores preenchidos
+(function(){
+  console.log('V118.3 - economia potencial inicial R$ 0,00 com cálculo condicional');
+  function toNum(v){
+    if(!v) return 0;
+    let s = String(v).replace(/R\$\s*/g,'').replace(/%/g,'').trim();
+    if(s.includes('.') && s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); }
+    else if(s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,''); }
+    let n=parseFloat(s); return isNaN(n)?0:n;
+  }
+  function formatBR(n,dec){
+    dec=dec==null?2:dec;
+    return n.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  }
+  const ECONOMIA_FIELDS = ['diag_economiaPneusCalc','diag_economiaCombCalc','diag_litrosEconomiaCalc','diag_economiaManutCalc','diag_economiaMultasCalc'];
+  function inicializaZero(){
+    ECONOMIA_FIELDS.forEach(id=>{
+      let el=document.getElementById(id);
+      if(!el) return;
+      el.classList.add('field-economia');
+      el.setAttribute('readonly','readonly');
+      if(id.toLowerCase().includes('litros')){
+        if(!el.value || el.value.trim()==='') el.value='0 L';
+      } else {
+        if(!el.value || el.value.trim()==='') el.value='R$ 0,00';
+      }
+    });
+  }
+  function calculaEconomiasCondicional(){
+    let qtdVeic = toNum(document.getElementById('diag_qtdVeiculos')?.value);
+    let kmMensal = toNum(document.getElementById('diag_kmMensal')?.value);
+    let kmTotal = qtdVeic * kmMensal;
+    let cpkAtual = toNum(document.getElementById('diag_cpkAtual')?.value);
+    let cpkMeta = toNum(document.getElementById('diag_cpkMeta')?.value);
+    let elPneus = document.getElementById('diag_economiaPneusCalc');
+    if(elPneus){
+      if(qtdVeic>0 && kmMensal>0 && cpkAtual>0 && cpkMeta>0 && cpkMeta < cpkAtual){
+        let econ = (cpkAtual - cpkMeta) * kmTotal;
+        elPneus.value = econ>0 ? 'R$ ' + formatBR(econ,2) : 'R$ 0,00';
+      } else {
+        elPneus.value='R$ 0,00';
+      }
+    }
+    let consAtual = toNum(document.getElementById('diag_consumoAtual')?.value);
+    let consMeta = toNum(document.getElementById('diag_consumoMeta')?.value);
+    let precoDiesel = toNum(document.getElementById('diag_precoDiesel')?.value);
+    let elComb = document.getElementById('diag_economiaCombCalc');
+    let elLitros = document.getElementById('diag_litrosEconomiaCalc');
+    if(elComb || elLitros){
+      if(qtdVeic>0 && kmMensal>0 && consAtual>0 && consMeta>0 && precoDiesel>0 && consAtual < consMeta){
+        let litrosAtual = kmTotal / consAtual;
+        let litrosMeta = kmTotal / consMeta;
+        let litrosEcon = litrosAtual - litrosMeta;
+        let econComb = litrosEcon * precoDiesel;
+        if(elComb) elComb.value = econComb>0 ? 'R$ ' + formatBR(econComb,2) : 'R$ 0,00';
+        if(elLitros) elLitros.value = litrosEcon>0 ? formatBR(litrosEcon,0) + ' L' : '0 L';
+      } else {
+        if(elComb) elComb.value='R$ 0,00';
+        if(elLitros) elLitros.value='0 L';
+      }
+    }
+    let custoManut = toNum(document.getElementById('diag_custoManut')?.value);
+    let custoMeta = toNum(document.getElementById('diag_custoManutMeta')?.value);
+    let elManut = document.getElementById('diag_economiaManutCalc');
+    if(elManut){
+      if(qtdVeic>0 && kmMensal>0 && custoManut>0 && custoMeta>0 && custoManut > custoMeta){
+        let econManut = (custoManut - custoMeta) * kmTotal;
+        elManut.value = econManut>0 ? 'R$ ' + formatBR(econManut,2) : 'R$ 0,00';
+      } else {
+        elManut.value='R$ 0,00';
+      }
+    }
+    let multasMes = toNum(document.getElementById('diag_multasMes')?.value);
+    let qtdMot = toNum(document.getElementById('diag_qtdMotoristas')?.value);
+    let custoMulta = toNum(document.getElementById('diag_custoMulta')?.value);
+    let elMultas = document.getElementById('diag_economiaMultasCalc');
+    if(elMultas){
+      if(multasMes>0 && qtdMot>0 && custoMulta>0){
+        let econMultas = (multasMes * qtdMot * custoMulta) * 0.6;
+        elMultas.value = econMultas>0 ? 'R$ ' + formatBR(econMultas,2) : 'R$ 0,00';
+      } else {
+        elMultas.value='R$ 0,00';
+      }
+    }
+  }
+  function bindCalculos(){
+    let ids = ['diag_qtdVeiculos','diag_kmMensal','diag_cpkAtual','diag_cpkMeta','diag_consumoAtual','diag_consumoMeta','diag_precoDiesel','diag_custoManut','diag_custoManutMeta','diag_qtdMotoristas','diag_multasMes','diag_custoMulta'];
+    ids.forEach(id=>{
+      let el=document.getElementById(id);
+      if(el && !el.dataset.v118econ){
+        el.dataset.v118econ='1';
+        el.addEventListener('input', function(){ setTimeout(calculaEconomiasCondicional,300); });
+        el.addEventListener('change', calculaEconomiasCondicional);
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    inicializaZero();
+    bindCalculos();
+    setTimeout(calculaEconomiasCondicional,800);
+  });
+  setTimeout(function(){ inicializaZero(); bindCalculos(); calculaEconomiasCondicional(); },1000);
+  setInterval(function(){ bindCalculos(); },2000);
+  window.calculaEconomiasCondicional = calculaEconomiasCondicional;
+})();
+</script>
+
+
+<script>
+// V118.3 FINAL - Destaque somente (auto) + Ex: não conta + valor zero se sem controle
+(function(){
+  console.log('V118.3 FINAL: destaque só (auto), Ex: não conta, zero se sem controle');
+
+  function isAutoLabel(input){
+    // Find label associated
+    let parent = input.closest('div');
+    if(!parent) return false;
+    let label = parent.querySelector('label');
+    if(!label){
+      // try previous sibling
+      let prev = parent.previousElementSibling;
+      if(prev && prev.tagName==='LABEL') label=prev;
+      else {
+        // search up
+        let container = input.parentElement;
+        while(container && container!==document.body){
+          let lbl = container.querySelector('label');
+          if(lbl && lbl.textContent.includes('(auto)')) return true;
+          container = container.parentElement;
+          if(container && container.classList && container.classList.contains('card')) break;
+        }
+        return false;
+      }
+    }
+    return label && label.textContent.includes('(auto)');
+  }
+
+  function aplicaDestaqueSomenteAuto(){
+    document.querySelectorAll('#tab-diagnostico input, #tab-diagnostico select, #tab-diagnostico textarea').forEach(function(el){
+      if(!el.id || !el.id.startsWith('diag_')) return;
+      let label = null;
+      let div = el.closest('div');
+      if(div) label = div.querySelector('label');
+      let hasAuto = label && label.textContent.includes('(auto)');
+      // Also check if label itself contains (auto) anywhere in parent card
+      if(!hasAuto){
+        // Check sibling label
+        let prev = el.previousElementSibling;
+        if(prev && prev.tagName==='LABEL' && prev.textContent.includes('(auto)')) hasAuto=true;
+      }
+
+      // Remove previous auto classes
+      el.classList.remove('field-auto','field-economia','field-auto-only','field-economia-only');
+
+      if(hasAuto){
+        // Verifica se é economia
+        if(el.id.toLowerCase().includes('economia')){
+          el.classList.add('field-economia-only');
+          el.classList.add('field-auto-only'); // also for detection
+        } else {
+          el.classList.add('field-auto-only');
+        }
+        el.style.background='';
+      } else {
+        // Fundo branco normal
+        el.classList.add('field-normal');
+        el.style.background='white';
+        // Remove readonly if it was auto but not (auto)? Keep readonly only for true auto fields? 
+        // For economia, keep readonly even if not highlighted? No, economia has (auto) so it will be highlighted. So only auto fields are economia etc.
+        // For other auto fields like kmTotalCalc, they have (auto) in label, so they keep destaque.
+        // For fields that are auto but label doesn't have (auto) - we force white as per requirement
+      }
+    });
+  }
+
+  // Garante que placeholders Ex: não sejam considerados valores
+  function limpaExemplosAntesEnvio(){
+    document.querySelectorAll('#tab-diagnostico input[placeholder^="Ex:"]').forEach(function(el){
+      // Se valor igual ao placeholder sem "Ex: " ou igual ao exemplo, e usuário nunca digitou, limpa
+      let ph = el.getAttribute('placeholder')||'';
+      let exVal = ph.replace('Ex:','').trim();
+      if(el.value.trim()===exVal && !el.dataset.userTyped){
+        el.value='';
+      }
+      // Se placeholder é Ex: e valor está vazio, não conta como preenchido
+    });
+  }
+
+  function marcaUserTyped(){
+    document.querySelectorAll('#tab-diagnostico input, #tab-diagnostico textarea, #tab-diagnostico select').forEach(function(el){
+      if(el.dataset.v118final) return;
+      el.dataset.v118final='1';
+      el.addEventListener('input', function(){
+        this.dataset.userTyped='1';
+        // Se digitar 0, considera como preenchido (instrução valor zero se sem controle)
+        if(this.value.trim()==='0' || this.value.trim()==='0,00' || this.value.trim()==='0%'){
+          this.dataset.userTyped='1';
+        }
+      });
+      el.addEventListener('change', function(){ this.dataset.userTyped='1'; });
+    });
+  }
+
+  // Override de cálculos para não considerar placeholder
+  function toNumSeguro(v){
+    if(!v) return 0;
+    let s = String(v).trim();
+    if(s.startsWith('Ex:')) return 0;
+    if(s==='') return 0;
+    s=s.replace(/R\$\s*/g,'').replace(/%/g,'').trim();
+    if(s.includes('.') && s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); }
+    else if(s.includes(',')){ s=s.replace(/\./g,'').replace(',','.'); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,''); }
+    let n=parseFloat(s);
+    return isNaN(n)?0:n;
+  }
+
+  // Reaplica cálculos de economia usando toNumSeguro (já existe, mas garante que Ex: não conta)
+  function reforcaCalculosNaoContarEx(){
+    // Intercepta funções existentes de cálculo para usar toNumSeguro
+    // Vamos apenas garantir que campos com placeholder Ex: vazios sejam tratados como 0 nos cálculos
+    // Os scripts existentes já tratam 0 como não calcular, o que é desejado
+  }
+
+  // Validação final no envio - destaca obrigatórios
+  function validaObrigatorios(){
+    let obrigatorios = [
+      'diag_cnpj','diag_segmento','diag_regiao','diag_tipoOperacao','diag_qtdVeiculos','diag_kmMensal','diag_idadeFrota','diag_qtdProprios','diag_dispAtual','diag_ctrlPressao','diag_freqCalib','diag_alinh','diag_cpkAtual','diag_cpkMeta','diag_consumoAtual','diag_consumoMeta','diag_precoDiesel','diag_qtdMotoristas'
+    ];
+    // Adiciona todos com * no label
+    document.querySelectorAll('#tab-diagnostico label').forEach(function(lbl){
+      if(lbl.textContent.includes('*')){
+        let div = lbl.parentElement;
+        let inp = div.querySelector('input, select, textarea');
+        if(inp && inp.id && !obrigatorios.includes(inp.id)){
+          obrigatorios.push(inp.id);
+        }
+      }
+    });
+
+    let pendentes=[];
+    obrigatorios.forEach(function(id){
+      let el=document.getElementById(id);
+      if(!el) return;
+      let val=(el.value||'').trim();
+      let ph=el.getAttribute('placeholder')||'';
+      let exVal=ph.replace('Ex:','').trim();
+      // Considera vazio se: vazio, ou igual ao exemplo sem ter sido digitado pelo usuário, ou apenas placeholder
+      if(!val || val==='' || (val===exVal && !el.dataset.userTyped)){
+        // Exceção: se for campo auto (tem auto no label), não é obrigatório digitar, é calculado
+        let label = el.closest('div')?.querySelector('label');
+        if(label && label.textContent.includes('(auto)')) return; // auto não é pendência para cliente
+        // Se valor zero foi informado explicitamente (usuário digitou 0), considera preenchido
+        if(val==='0' && el.dataset.userTyped) return;
+        pendentes.push(id);
+      }
+    });
+    return pendentes;
+  }
+
+  // Sobrescreve enviarDiagnostico final para garantir validação com Ex: e destaque vermelho
+  let originalEnviar = window.enviarDiagnostico;
+  window.enviarDiagnostico = function(){
+    limpaExemplosAntesEnvio();
+    let pendentes = validaObrigatorios();
+
+    // Limpa erros anteriores
+    document.querySelectorAll('#tab-diagnostico .error').forEach(function(el){
+      el.classList.remove('error');
+      el.style.border='';
+      el.style.background='';
+    });
+
+    if(pendentes.length>0){
+      let box=document.getElementById('pendenciasDiag');
+      let lista=document.getElementById('listaPendenciasDiag');
+      let msgDiv=document.getElementById('msgDiag');
+      pendentes.forEach(function(id){
+        let el=document.getElementById(id);
+        if(el){
+          el.classList.add('error');
+          el.style.border='2px solid #dc2626';
+          el.style.background='#fef2f2';
+        }
+      });
+      if(box){ box.classList.remove('hidden'); box.style.display='block'; }
+      if(lista){
+        lista.innerHTML=pendentes.map(function(id){
+          let lbl=document.querySelector('label[for="'+id+'"]') || document.getElementById(id)?.closest('div')?.querySelector('label');
+          let nome=lbl?lbl.textContent.replace('*','').trim():id.replace('diag_','');
+          return '<li style="color:#991b1b">⚠️ '+nome+' - obrigatório (exemplo "Ex:" não conta, se não tiver controle informe 0)</li>';
+        }).join('');
+      }
+      let first=document.getElementById(pendentes[0]);
+      if(first){ first.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ first.focus(); },300); }
+      if(msgDiv){
+        msgDiv.classList.remove('hidden');
+        msgDiv.innerHTML='<div style="background:#fef2f2;border:2px solid #ef4444;padding:10px;border-radius:8px;color:#dc2626;font-weight:700">⚠️ Existem '+pendentes.length+' campos obrigatórios pendentes. Os exemplos "Ex:" NÃO são considerados preenchidos. Se não tiver informação por falta de controle, informe 0 (zero) conforme instrução.</div>';
+        msgDiv.style.display='block';
+      }
+      return; // impede envio
+    }
+
+    // Sem pendências, chama original
+    if(originalEnviar){
+      originalEnviar();
+    } else {
+      alert('Diagnóstico validado - sem pendências');
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function(){
+    aplicaDestaqueSomenteAuto();
+    marcaUserTyped();
+    setTimeout(aplicaDestaqueSomenteAuto,800);
+    setTimeout(aplicaDestaqueSomenteAuto,2000);
+  });
+  setTimeout(function(){
+    aplicaDestaqueSomenteAuto();
+    marcaUserTyped();
+  },1000);
+  setInterval(aplicaDestaqueSomenteAuto,3000);
+
+  console.log('V118.3 FINAL aplicado: destaque só (auto), Ex: não conta, zero se sem controle');
+})();
+</script>
+
+
+<script>
+// V118.3 FIX CARREGAR - sobrescreve função anterior para tratar array e vazio
+async function carregar(){
+    let urlFunc = (function(){
+      let el=document.getElementById('inputUrlV3');
+      let v=el?el.value.trim():'';
+      if(v && !v.startsWith('http') && v.includes('/exec')){
+        v='https://script.google.com/macros/s/'+v.replace(/^\//,'');
+        if(el) el.value=v;
+      }
+      if(!v){
+        let el2=document.getElementById('inputWebAppUrl');
+        if(el2 && el2.value) v=el2.value.trim();
+      }
+      if(!v) v=localStorage.getItem('SHEETS_URL_V118_3')||localStorage.getItem('SHEETS_WEBAPP_URL')||localStorage.getItem('inputWebAppUrl')||'';
+      return v;
+    })();
+    let url = urlFunc;
+    if(!url || url.length<30){alert('Cole URL completa e clique Salvar primeiro! Atual: '+(url||'VAZIA'));return;}
+    try{
+      let btn=document.getElementById('btnCarregar');
+      if(btn) btn.textContent='Carregando...';
+      let cnpjAtual = (document.getElementById('diag_cnpj')?.value||'').replace(/\D/g,'');
+      let fetchUrl = url + '?action=read&t=' + Date.now();
+      if(cnpjAtual && cnpjAtual.length===14){
+        fetchUrl += '&cnpj=' + cnpjAtual;
+      }
+      console.log('Buscando:', fetchUrl);
+      let r=await fetch(fetchUrl);
+      let j=await r.json();
+      console.log('Retorno Sheets:', j);
+      let dados = j;
+      if(Array.isArray(j)){
+        if(j.length===0){
+          alert('Planilha vazia - nenhuma linha de dados encontrada. Preencha e envie um diagnóstico primeiro.');
+          if(btn) btn.textContent='📥 Carregar do Sheets';
+          return;
+        }
+        // Pega última linha com dados diag preenchidos
+        // Itera de trás pra frente procurando linha com pelo menos 3 campos diag preenchidos
+        let encontrada = null;
+        for(let i=j.length-1;i>=0;i--){
+          let row = j[i];
+          if(!row) continue;
+          let preenchidos = Object.keys(row).filter(k=>k.startsWith('diag_') && row[k] && String(row[k]).trim()!=='').length;
+          if(preenchidos>=1){
+            encontrada = row;
+            break;
+          }
+        }
+        if(!encontrada) encontrada = j[j.length-1];
+        dados = encontrada;
+      }
+      if(dados && dados.data) dados = dados.data;
+      if(dados && dados['0'] && typeof dados['0']==='object') dados = dados['0'];
+      
+      let c=0;
+      let totalKeys = Object.keys(dados).length;
+      Object.keys(dados).forEach(id=>{
+        let el=document.getElementById(id);
+        if(el){
+          let v = dados[id];
+          if(v!=='' && v!==null && v!==undefined && String(v).trim()!==''){
+            el.value=v;
+            el.dataset.userTyped='true';
+            el.dispatchEvent(new Event('input'));
+            el.dispatchEvent(new Event('change'));
+            c++;
+          }
+        }
+      });
+      if(c===0){
+        alert('Carregado 0 campos de '+totalKeys+' do Sheets\n\nMotivos possíveis:\n1. Linha retornada está vazia (sem valores em colunas diag_)\n2. Você buscou por CNPJ que não existe na planilha\n3. Planilha só tem cabeçalho e linha de exemplo vazia\n\nSolução: Preencha um diagnóstico no sistema e clique Enviar para Sheets para criar primeira linha com dados reais. Depois tente Carregar novamente.\n\nRetorno bruto (primeiros 500 chars): '+JSON.stringify(dados).substring(0,500));
+      } else {
+        alert('✅ Carregado '+c+' campos de '+totalKeys+' do Sheets');
+      }
+      if(btn) btn.textContent='📥 Carregar do Sheets';
+      if(window.calculaEconomiasCondicional) setTimeout(window.calculaEconomiasCondicional,500);
+      if(window.calcularEconomiasEstavel) setTimeout(window.calcularEconomiasEstavel,500);
+    }catch(e){
+      alert('Erro ao carregar: '+e.message+'\nURL: '+url+'\n\nDica: Abra essa URL no navegador para testar:\n'+url+'?action=read\n\nSe der erro de permissão, re-implante o Apps Script como "Qualquer pessoa"');
+      let btn=document.getElementById('btnCarregar');
+      if(btn) btn.textContent='📥 Carregar do Sheets';
+    }
+}
+</script>
+
+
+<script>
+// Sincroniza os dois campos de URL para evitar confusão
+(function(){
+  function syncUrls(){
+    let top = document.getElementById('inputUrlV3');
+    let bottom = document.getElementById('inputWebAppUrlSync');
+    let hidden = document.getElementById('inputWebAppUrl');
+    let saved = localStorage.getItem('SHEETS_URL_V118_3') || localStorage.getItem('SHEETS_WEBAPP_URL') || localStorage.getItem('webAppUrl_v7') || localStorage.getItem('inputWebAppUrl') || '';
+    
+    if(top && saved && !top.value) top.value = saved;
+    if(bottom && saved && !bottom.value) bottom.value = saved;
+    if(hidden && saved && !hidden.value) hidden.value = saved;
+    
+    // Se um tem valor e outro não, copia
+    if(top && top.value && bottom && !bottom.value) bottom.value = top.value;
+    if(bottom && bottom.value && top && !top.value) top.value = bottom.value;
+  }
+  
+  function setupSync(){
+    let top = document.getElementById('inputUrlV3');
+    let bottom = document.getElementById('inputWebAppUrlSync');
+    
+    if(top && !top.dataset.sync){
+      top.dataset.sync='1';
+      top.addEventListener('input', function(){
+        let bottom = document.getElementById('inputWebAppUrlSync');
+        let hidden = document.getElementById('inputWebAppUrl');
+        if(bottom) bottom.value = this.value;
+        if(hidden) hidden.value = this.value;
+        localStorage.setItem('SHEETS_URL_V118_3', this.value);
+        localStorage.setItem('SHEETS_WEBAPP_URL', this.value);
+        localStorage.setItem('webAppUrl_v7', this.value);
+        localStorage.setItem('inputWebAppUrl', this.value);
+      });
+    }
+    
+    if(bottom && !bottom.dataset.sync){
+      bottom.dataset.sync='1';
+      bottom.addEventListener('input', function(){
+        let top = document.getElementById('inputUrlV3');
+        let hidden = document.getElementById('inputWebAppUrl');
+        if(top) top.value = this.value;
+        if(hidden) hidden.value = this.value;
+        localStorage.setItem('SHEETS_URL_V118_3', this.value);
+        localStorage.setItem('SHEETS_WEBAPP_URL', this.value);
+        localStorage.setItem('webAppUrl_v7', this.value);
+        localStorage.setItem('inputWebAppUrl', this.value);
+      });
+    }
+  }
+  
+  document.addEventListener('DOMContentLoaded', function(){
+    syncUrls();
+    setupSync();
+    setTimeout(syncUrls, 1000);
+  });
+  setTimeout(function(){ syncUrls(); setupSync(); }, 1500);
+})();
+</script>
+
+
+<script>
+// V118.3 FIX ENVIAR - Corrige CNPJ nao informado e permite valor zero
+(function(){
+  // Sobrescreve enviar para corrigir
+  window.enviarParaSheetsFix = async function(){
+    let getUrl = function(){
+      let el=document.getElementById('inputUrlV3');
+      let v=el?el.value.trim():'';
+      if(!v) v=localStorage.getItem('SHEETS_URL_V118_3')||localStorage.getItem('SHEETS_WEBAPP_URL')||'';
+      return v;
+    };
+    let url = getUrl();
+    if(!url || url.length<30){ alert('Configure URL na aba Config primeiro - cole a URL /exec e clique Salvar'); return; }
+    
+    // Verifica CNPJ
+    let cnpjEl = document.getElementById('diag_cnpj');
+    let cnpjVal = (cnpjEl?.value||'').trim();
+    let cnpjDigits = cnpjVal.replace(/\D/g,'');
+    if(!cnpjDigits || cnpjDigits.length!==14){
+      alert('⚠️ CNPJ não informado!\n\nPara enviar para Sheets, preencha o CNPJ na aba Diagnóstico (campo "CNPJ DA EMPRESA") com 14 dígitos.\n\nCNPJ atual: ' + (cnpjVal||'VAZIO'));
+      // Foca no campo CNPJ
+      let tabDiag = document.getElementById('tab-diagnostico');
+      if(tabDiag && tabDiag.classList.contains('hidden')){
+        // Mostra aba diagnóstico
+        document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+        tabDiag.classList.remove('hidden');
+      }
+      if(cnpjEl) cnpjEl.focus();
+      return;
+    }
+    
+    // Coleta TODOS os campos diag_, inclusive os com valor zero (instrução: informar 0 quando não tem controle)
+    let dados = {};
+    document.querySelectorAll('[id^="diag_"]').forEach(el=>{
+      let v = (el.value||'').trim();
+      // Não filtra mais '0', '0%', 'R$ 0,00' - agora permite zero conforme instrução
+      // Só ignora realmente vazio
+      if(v!=='' || el.dataset.userTyped){
+        // Se for zero, mantém zero
+        dados[el.id] = v || '0';
+      } else if(el.value!==undefined){
+        // Mesmo vazio, se for campo importante, envia vazio para não perder
+        // Mas para CNPJ e campos base, sempre envia
+        if(el.id==='diag_cnpj' || el.id==='diag_cnpjBase' || el.id==='diag_nomeEmpresa' || el.id==='diag_qtdVeiculos' || el.id==='diag_kmMensal'){
+          dados[el.id] = v;
+        }
+      }
+    });
+    
+    // Garante CNPJ em vários formatos para o script encontrar
+    dados['diag_cnpj'] = cnpjVal;
+    dados['CNPJ'] = cnpjVal;
+    dados['CNPJ_Limpo'] = cnpjDigits;
+    dados['diag_cnpjBase'] = cnpjVal;
+    
+    if(Object.keys(dados).length<2){
+      alert('Nada para enviar - preencha diagnóstico primeiro (pelo menos CNPJ e 1 campo)');
+      return;
+    }
+    
+    console.log('Enviando para Sheets:', dados);
+    
+    try{
+      let btn=document.getElementById('btnEnviar');
+      if(btn) btn.textContent='Enviando...';
+      
+      let payload = {action:'write', data:dados};
+      
+      let r=await fetch(url,{
+        method:'POST', 
+        headers:{'Content-Type':'text/plain'}, 
+        body:JSON.stringify(payload)
+      });
+      let txt=await r.text();
+      console.log('Resposta Sheets:', txt);
+      
+      // Tenta parsear JSON
+      let jsonResp = null;
+      try{ jsonResp = JSON.parse(txt); }catch(e){}
+      
+      if(jsonResp && jsonResp.status==='success'){
+        alert('✅ Enviado com sucesso!\n\nCNPJ: '+cnpjVal+'\nLinha: '+jsonResp.linha+'\nAção: '+jsonResp.acao+'\n\nVerifique na planilha.');
+      } else if(jsonResp && jsonResp.status==='error'){
+        alert('⚠️ Erro do Sheets: '+jsonResp.error+'\n\nDados enviados: CNPJ='+cnpjDigits+'\nVerifique se script está atualizado (use SCRIPT-CORRIGIDO.js) e implantado como Qualquer pessoa.');
+      } else {
+        alert('Enviado! Resposta Sheets: '+txt.substring(0,500));
+      }
+      
+      if(btn) btn.textContent='📤 Enviar para Sheets';
+    }catch(e){
+      console.error('Erro enviar:', e);
+      try{
+        await fetch(url,{method:'POST', mode:'no-cors', body:JSON.stringify({action:'write', data:dados})});
+        alert('Enviado (no-cors) - verifique planilha. Se não aparecer, verifique implantação como Qualquer pessoa.');
+      }catch(e2){
+        alert('Erro ao enviar: '+e.message+'\n\nDica: Teste URL no navegador: '+url+'?action=read');
+      }
+      let btn=document.getElementById('btnEnviar');
+      if(btn) btn.textContent='📤 Enviar para Sheets';
+    }
+  };
+  
+  // Substitui todas as versões antigas de enviar
+  window.enviar = window.enviarParaSheetsFix;
+  
+  // Re-bind botões
+  document.addEventListener('DOMContentLoaded', function(){
+    let btnE=document.getElementById('btnEnviar');
+    if(btnE){
+      btnE.onclick = window.enviarParaSheetsFix;
+    }
+  });
+  setTimeout(function(){
+    let btnE=document.getElementById('btnEnviar');
+    if(btnE) btnE.onclick = window.enviarParaSheetsFix;
+  },1000);
+  
+  console.log('V118.3 FIX ENVIAR aplicado - permite zero e exige CNPJ');
 })();
 </script>
 
